@@ -14,7 +14,7 @@ import { experiences } from "@/config/experience";
 import { featuredWork, heroStats, services, workedWith } from "@/config/home";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
-import profileImg from "@/public/mydp.jpeg";
+import profileImg from "@/public/javeed-desk.jpg";
 
 export const metadata: Metadata = {
   title: {
@@ -64,7 +64,7 @@ export default function IndexPage() {
         "@id": `${siteConfig.url}/#person`,
         name: siteConfig.authorName,
         url: siteConfig.url,
-        image: `${siteConfig.url}/mydp.jpeg`,
+        image: `${siteConfig.url}/javeed-desk.jpg`,
         jobTitle: "Senior Flutter Engineer",
         description: siteConfig.description,
         email: `mailto:${siteConfig.email}`,
@@ -142,10 +142,10 @@ export default function IndexPage() {
           <div className="overflow-hidden rounded-[28px] border border-border bg-subtle">
             <Image
               src={profileImg}
-              alt="Javeed Ishaq"
+              alt="Javeed Ishaq at the desk in Sahiwal, Pakistan"
               priority
               sizes="(min-width: 1024px) 420px, 380px"
-              className="aspect-[4/5] w-full object-cover object-[50%_30%]"
+              className="aspect-[5/4] w-full object-cover object-[60%_30%]"
             />
           </div>
           <div className="absolute -bottom-6 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-border bg-card/95 px-5 py-4 shadow-[0_16px_40px_-16px_rgba(28,25,23,0.25)] backdrop-blur sm:left-6 sm:right-6">
