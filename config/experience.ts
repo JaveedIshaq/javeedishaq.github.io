@@ -86,7 +86,7 @@ export const experiences: ExperienceInterface[] = [
     endDate: new Date("2023-09-01"),
     description: [
       "Built backend-connected Flutter apps for consumer products with real-time operational workflows, including CarPool live tracking and sync.",
-      "Shipped Crunch AI Photo (App Store) and Akyurt Online, an online market app (Google Play).",
+      "Built the Crunch Card wallet and payments app for South Africa (since retired from the stores) and shipped Crunch AI Photo (App Store).",
       "Owned cross-platform feature delivery across app UI, API integration and release execution.",
     ],
     achievements: [

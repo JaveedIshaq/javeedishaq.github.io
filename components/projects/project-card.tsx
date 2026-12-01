@@ -92,7 +92,7 @@ export function MoreAppCard({ app }: { app: MoreApp }) {
       description={app.description}
       icon={app.icon}
       stores={app.links.map((l) => l.label)}
-      footnote="Crunch Africa"
+      footnote={app.client}
       href={app.links[0].href}
       external
     />

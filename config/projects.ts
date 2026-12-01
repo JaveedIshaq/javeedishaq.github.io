@@ -662,6 +662,8 @@ export interface MoreApp {
   subtitle: string;
   description: string;
   icon: string;
+  /** Who it was built for, shown under the card. */
+  client: string;
   links: { label: string; href: string }[];
 }
 
@@ -671,13 +673,15 @@ export const moreApps: MoreApp[] = [
     subtitle: "AI photo app",
     description: "Built at Crunch Africa and released on the App Store.",
     icon: "/projects/crunch-ai-photo/icon.png",
+    client: "Crunch Africa",
     links: [{ label: "App Store", href: "https://apps.apple.com/tr/app/crunch-ai-photo/id1670924532" }],
   },
   {
     name: "Akyurt Online",
     subtitle: "Online market app",
-    description: "Built at Crunch Africa: a local online market app, live on Google Play.",
+    description: "Built for a freelance client: a local online market app, live on Google Play.",
     icon: "/projects/akyurt/icon.png",
+    client: "Freelance client",
     links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=tr.com.akyurt.online" }],
   },
 ];
