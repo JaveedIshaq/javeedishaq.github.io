@@ -49,7 +49,7 @@ export function BlogExplorer({ posts, topics }: BlogExplorerProps) {
                 "min-h-[44px] rounded-full border px-4 text-sm transition-colors",
                 topic === t
                   ? "border-primary bg-primary font-semibold text-primary-foreground"
-                  : "border-input text-[#C9D1DC] hover:border-muted-foreground"
+                  : "border-input text-body hover:border-muted-foreground"
               )}
             >
               {t}
@@ -65,8 +65,8 @@ export function BlogExplorer({ posts, topics }: BlogExplorerProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="pgvector, BLoC, Claude…"
-            className="min-h-[44px] rounded-[10px] border border-input bg-card px-3.5 text-[15px] text-foreground placeholder:text-[#7D8796] focus:border-primary focus:outline-none"
+            placeholder="Flutter, Riverpod, Supabase…"
+            className="min-h-[44px] rounded-full border border-input bg-card px-4 text-[15px] text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
           />
         </div>
       </section>
@@ -75,19 +75,19 @@ export function BlogExplorer({ posts, topics }: BlogExplorerProps) {
         <section className="pt-6">
           <Link
             href={`/blogs/${featured.slug}`}
-            className="flex flex-wrap overflow-hidden rounded-[20px] border border-border bg-card transition-colors hover:border-[#3A4454]"
+            className="flex flex-wrap overflow-hidden rounded-[24px] border border-border bg-card transition-colors hover:border-foreground/30"
           >
             <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3.5 p-7 sm:p-9">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                <span className="rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-medium tracking-[0.1em] text-primary-foreground">
                   FEATURED
                 </span>
-                <span className="font-mono text-xs text-primary">{featured.topic}</span>
+                <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{featured.topic}</span>
               </div>
-              <span className="font-heading text-[28px] font-bold leading-[1.15] sm:text-[32px]">
+              <span className="font-heading text-[30px] font-normal leading-[1.12] tracking-[-0.015em] sm:text-[36px]">
                 {featured.title}
               </span>
-              <span className="text-base text-[#AEB7C4]">{featured.description}</span>
+              <span className="text-base text-body">{featured.description}</span>
               <span className="text-sm text-muted-foreground">
                 {new Date(featured.date).toLocaleDateString("en-US", {
                   day: "numeric",
@@ -98,7 +98,7 @@ export function BlogExplorer({ posts, topics }: BlogExplorerProps) {
               </span>
             </div>
             {featured.cover && (
-              <div className="flex min-w-0 flex-[1_1_380px] items-center border-t border-[#1C222C] bg-[#0D1117] p-7 lg:border-l lg:border-t-0">
+              <div className="flex min-w-0 flex-[1_1_380px] items-center border-t border-border bg-subtle p-7 lg:border-l lg:border-t-0">
                 <Image
                   src={featured.cover}
                   alt=""
@@ -122,7 +122,7 @@ export function BlogExplorer({ posts, topics }: BlogExplorerProps) {
             ))}
           </ul>
         ) : (
-          <p className="text-[#AEB7C4]">No articles match yet. Try another topic.</p>
+          <p className="text-body">No articles match yet. Try another topic.</p>
         )}
       </section>
     </>

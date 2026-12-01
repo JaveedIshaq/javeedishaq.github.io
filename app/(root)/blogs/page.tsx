@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Script from "next/script";
 
 import { BlogExplorer } from "@/components/blog/blog-explorer";
-import { SectionHeading } from "@/components/site/section-heading";
 import { pagesConfig } from "@/config/pages";
 import { siteConfig } from "@/config/site";
 import { getAllPosts, TOPICS } from "@/lib/blog";
@@ -59,30 +58,31 @@ export default async function BlogsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
       />
-      <section className="flex flex-col gap-4 pb-6 pt-16">
-        <SectionHeading as="h1" eyebrow="Writing" title="Notes from shipping products." />
-        <p className="max-w-[640px] text-lg text-[#AEB7C4]">
-          Practical write-ups on Flutter, NestJS, Next.js and building AI features that hold up
-          in production.
+      <section className="flex max-w-[720px] flex-col gap-5 pb-10 pt-14 sm:pt-20">
+        <h1 className="font-heading text-[44px] font-normal leading-[1.05] tracking-[-0.025em] sm:text-[60px]">
+          Writing
+        </h1>
+        <p className="text-lg leading-relaxed text-body sm:text-xl">
+          Notes from shipping Flutter apps and the backends behind them.
         </p>
       </section>
 
       <BlogExplorer posts={posts} topics={topics} />
 
       <section aria-labelledby="follow-h" className="pb-8 pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] border border-[#1F3B38] bg-[#0E1716] p-7 sm:p-9">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-[24px] border border-border bg-subtle p-7 sm:p-9">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-2">
-            <h2 id="follow-h" className="font-heading text-[28px] font-semibold">
+            <h2 id="follow-h" className="font-heading text-[28px] font-normal">
               Follow new articles
             </h2>
-            <p className="text-[#AEB7C4]">
+            <p className="text-body">
               Subscribe with any RSS reader, or follow me on dev.to to get new posts in your feed.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a
               href="/feed.xml"
-              className="rounded-[10px] border border-input px-5 py-3 text-[15px] font-medium"
+              className="rounded-full border border-input bg-card px-5 py-3 text-[15px] font-medium"
             >
               RSS feed
             </a>
@@ -90,7 +90,7 @@ export default async function BlogsPage() {
               href={siteConfig.links.devto}
               target="_blank"
               rel="noreferrer"
-              className="rounded-[10px] bg-primary px-5 py-3 text-[15px] font-semibold text-primary-foreground"
+              className="rounded-full bg-primary px-5 py-3 text-[15px] font-medium text-primary-foreground"
             >
               Follow on dev.to
             </a>

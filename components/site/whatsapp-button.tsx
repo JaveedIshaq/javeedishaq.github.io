@@ -17,10 +17,10 @@ export function WhatsAppButton() {
       rel="noreferrer"
       aria-label="Chat with Javeed on WhatsApp"
       title="Chat on WhatsApp"
-      className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 flex h-14 items-center gap-2 rounded-full border border-[#1F3B38] bg-[#0E1A1A] pl-4 pr-4 text-[#A7F3E4] shadow-[0_12px_30px_rgba(0,0,0,0.45)] transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground sm:right-6"
+      className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 flex h-12 items-center gap-2 rounded-full border border-border bg-card pl-3.5 pr-3.5 text-foreground shadow-[0_8px_24px_rgba(28,25,23,0.10)] transition-colors duration-200 hover:border-foreground sm:right-6 sm:pr-4"
     >
-      <FaWhatsapp className="h-6 w-6" aria-hidden="true" />
-      <span className="hidden text-sm font-semibold sm:inline">Chat on WhatsApp</span>
+      <FaWhatsapp className="h-5 w-5 text-[#15803D]" aria-hidden="true" />
+      <span className="hidden text-sm font-medium sm:inline">WhatsApp</span>
     </a>
   );
 }

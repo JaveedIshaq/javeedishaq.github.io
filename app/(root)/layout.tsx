@@ -10,7 +10,7 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1200px] flex-1 px-6">
+      <main className="mx-auto w-full max-w-page flex-1 px-6">
         {children}
       </main>
       <SiteFooter />

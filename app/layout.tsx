@@ -4,7 +4,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import {
   Inter as FontSans,
   JetBrains_Mono as FontMono,
-  Space_Grotesk as FontHeading,
+  Newsreader as FontHeading,
 } from "next/font/google";
 
 import { Analytics } from "@/components/common/analytics";
@@ -21,7 +21,8 @@ const fontSans = FontSans({
 
 const fontHeading = FontHeading({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-heading",
 });
 
@@ -34,6 +35,10 @@ const fontMono = FontMono({
 interface RootLayoutProps {
   children: React.ReactNode;
 }
+
+export const viewport = {
+  themeColor: "#FAFAF9",
+};
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -121,7 +126,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           fontMono.variable
         )}
       >
-        <ThemeProvider attribute="class" forcedTheme="dark" defaultTheme="dark">
+        <ThemeProvider attribute="class" forcedTheme="light" defaultTheme="light">
           {children}
           <Analytics />
           <Toaster />

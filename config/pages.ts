@@ -18,37 +18,37 @@ export const pagesConfig: PagesConfig = {
     description: "Welcome to my portfolio website.",
     metadata: {
       title: "Home",
-      description: "Javeed Ishaq — Full-Stack AI Engineer. I ship LLM features to production: RAG on pgvector, AI document verification, guardrailed structured output and image generation.",
+      description: "Javeed Ishaq — Senior Flutter Engineer. Production iOS and Android apps with payments, bookings, real-time tracking and AI features, plus the backend behind them.",
     },
   },
   skills: {
-    title: "Skills",
-    description: "Key skills that define my professional identity.",
+    title: "Stack",
+    description: "Flutter first. The backend and AI tools I use to ship complete apps.",
     metadata: {
       title: "Tech Stack",
       description:
-        "The tools Javeed Ishaq uses in production: OpenAI and Gemini APIs, RAG, pgvector, TypeScript, NestJS, Supabase Edge Functions, PostgreSQL, Next.js, React and Flutter.",
+        "The tools Javeed Ishaq uses in production: Flutter, Dart, Riverpod, BLoC, Clean Architecture, Supabase, Firebase, PostgreSQL, Laravel, REST APIs, Gemini and OpenAI.",
     },
   },
   projects: {
-    title: "Projects",
-    description: "Showcasing impactful products and technical achievements.",
+    title: "Work",
+    description: "Flutter apps I've designed, built and shipped, for clients and for myself.",
     metadata: {
       title: "Work & Case Studies",
-      description: "AI products shipped by Javeed Ishaq: HuntKit (a RAG job coach), plantUSA (RAG plant identification, ~8 s → ~300 ms), NurseLife AI document verification and CarPool guardrailed AI lookup.",
+      description: "Flutter apps shipped by Javeed Ishaq: plantUSA (AI plant identifier, ~8 s → ~300 ms), WarrantIQ (AI warranty tracker), Kridaz (sports venue booking), NFT Membership (10k+ users, 4.8★) and more.",
     },
   },
   contact: {
-    title: "Contact",
-    description: "Let's connect and explore collaborations.",
+    title: "Let's talk",
+    description: "Hiring a senior Flutter engineer, or need an app built? I reply within a day.",
     metadata: {
-      title: "Contact — Hire a Full-Stack AI Engineer",
-      description: "Contact Javeed Ishaq for remote full-stack AI engineering work: LLM features, RAG, TypeScript backends and Flutter apps. Book a call or send an email.",
+      title: "Contact — Hire a Senior Flutter Engineer",
+      description: "Contact Javeed Ishaq for a remote senior Flutter role or a Flutter app project: new builds, features, performance fixes and store releases. Book a call or send an email.",
     },
   },
   contributions: {
-    title: "Contributions",
-    description: "My open-source contributions on GitHub — merged PRs to external projects and my own open-source repositories.",
+    title: "Open source",
+    description: "Merged pull requests to other projects, and code I've published.",
     metadata: {
       title: "Contributions",
       description:
@@ -64,22 +64,22 @@ export const pagesConfig: PagesConfig = {
     },
   },
   blogs: {
-    title: "Blogs",
+    title: "Writing",
     description:
-      "Thoughts on product engineering, AI, and building in public.",
+      "Notes from shipping Flutter apps and the backends behind them.",
     metadata: {
       title: "Writing",
       description:
-        "Articles by Javeed Ishaq on Flutter, NestJS, Next.js and building AI features (RAG, pgvector, OpenAI) that hold up in production.",
+        "Articles by Javeed Ishaq on Flutter architecture, Supabase backends and adding AI features to mobile apps.",
     },
   },
   experience: {
     title: "Experience",
-    description: "Professional journey and career timeline.",
+    description: "Nine years in software, six of them in Flutter. Remote since 2020 with teams on three continents.",
     metadata: {
       title: "Experience",
       description:
-        "Javeed Ishaq's professional journey and experience timeline.",
+        "Javeed Ishaq's experience: senior Flutter engineer, remote since 2020 with teams in South Africa, South Korea, the UK and Pakistan.",
     },
   },
 };

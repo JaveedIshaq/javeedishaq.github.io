@@ -1,199 +1,228 @@
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { Chip } from "@/components/site/section-heading";
+import { btnPrimary } from "@/components/site/buttons";
+import { PhoneFrame } from "@/components/site/phone-frame";
+import { Eyebrow } from "@/components/site/section-heading";
 import type { ProjectInterface } from "@/config/projects";
-import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
-const eyebrow = "font-mono text-[13px] text-primary";
-const h2 = "font-heading text-[28px] font-semibold leading-[1.15] sm:text-[34px]";
+const h2 = "font-heading text-[30px] font-normal leading-[1.12] tracking-[-0.015em] sm:text-[38px]";
 
 export function CaseStudyView({ project }: { project: ProjectInterface }) {
   const cs = project.caseStudy!;
-  const sections = [
-    { id: "problem", label: "The problem" },
-    { id: "architecture", label: "Architecture" },
-    { id: "decisions", label: "Key decisions" },
-    ...(cs.code ? [{ id: "code", label: "Code excerpt" }] : []),
+  const [name] = project.companyName.split(" — ");
+  const links = [
+    ...(project.storeLinks ?? []),
+    ...(!project.storeLinks && project.websiteLink ? [{ label: "Live site", href: project.websiteLink }] : []),
+    ...(project.githubLink ? [{ label: "Source code", href: project.githubLink }] : []),
   ];
 
   return (
     <>
-      <div className="pt-8">
-        <Link href="/projects" className="inline-block py-2.5 text-[15px] text-primary">
-          ← All work
+      <div className="pt-10">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-1.5 py-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All work
         </Link>
       </div>
 
-      <section className="flex flex-col gap-6 pb-8 pt-10">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Header */}
+      <header className="flex flex-col gap-7 pb-14 pt-10">
+        <div className="flex flex-wrap items-center gap-3">
           {cs.status && (
-            <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[13px] text-body">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
               {cs.status}
             </span>
           )}
-          <span className="font-mono text-[13px] text-muted-foreground">
-            Case study · {project.category.join(" · ")}
-          </span>
+          <Eyebrow>Case study · {name}</Eyebrow>
         </div>
-        <h1 className="max-w-[960px] font-heading text-[36px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[52px] lg:text-[60px]">
+        <h1 className="max-w-[900px] font-heading text-[40px] font-normal leading-[1.06] tracking-[-0.025em] sm:text-[56px] lg:text-[64px]">
           {cs.headline}
         </h1>
-        <p className="max-w-[760px] text-lg text-[#AEB7C4] sm:text-[19px]">{cs.intro}</p>
-        <dl className="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="max-w-[720px] text-lg leading-relaxed text-body sm:text-xl">{cs.intro}</p>
+
+        <dl className="mt-4 grid gap-6 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4">
           {cs.meta.map((m) => (
-            <div key={m.label} className="border-t border-border pt-3">
+            <div key={m.label} className="flex flex-col gap-1">
               <dt className="text-[13px] text-muted-foreground">{m.label}</dt>
-              <dd className="font-semibold">{m.value}</dd>
+              <dd className="text-[15px] font-medium leading-snug">{m.value}</dd>
             </div>
           ))}
-          {(project.websiteLink || project.githubLink) && (
-            <div className="border-t border-border pt-3">
+          {links.length > 0 && (
+            <div className="flex flex-col gap-1">
               <dt className="text-[13px] text-muted-foreground">Links</dt>
-              <dd className="flex flex-wrap gap-x-3 font-semibold">
-                {project.websiteLink && (
-                  <a href={project.websiteLink} target="_blank" rel="noreferrer" className="text-primary">
-                    Live demo ↗
+              <dd className="flex flex-wrap gap-x-4 gap-y-1 text-[15px] font-medium">
+                {links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-0.5 underline-offset-4 hover:underline"
+                  >
+                    {l.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-                )}
-                {project.githubLink && (
-                  <a href={project.githubLink} target="_blank" rel="noreferrer" className="text-primary">
-                    GitHub ↗
-                  </a>
-                )}
+                ))}
               </dd>
             </div>
           )}
         </dl>
-      </section>
+      </header>
 
-      <section className="pb-12">
-        <div className="rounded-[20px] border border-border bg-card p-4 sm:p-6">
-          <Image
-            src={project.companyLogoImg}
-            alt={`${project.companyName} screenshot`}
-            width={1080}
-            height={600}
-            className="block w-full rounded-xl border border-border"
-            priority
-          />
-        </div>
-      </section>
-
-      <div className="flex flex-wrap gap-14 pb-16 pt-6">
-        <aside aria-label="On this page" className="flex min-w-0 flex-[1_1_220px] flex-col gap-1 text-sm">
-          <span className="mb-2 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
-            On this page
-          </span>
-          {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="py-1.5 text-[#AEB7C4] hover:text-foreground">
-              {s.label}
-            </a>
-          ))}
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.techStack.map((t) => (
-              <Chip key={t}>{t}</Chip>
+      {/* Visual */}
+      <section aria-label={`${name} screens`} className="pb-20">
+        {project.screens && project.screens.length > 0 ? (
+          <div className="flex items-end justify-center gap-6 overflow-hidden rounded-[32px] bg-subtle px-6 pt-14 sm:gap-10 sm:px-12 sm:pt-20">
+            {project.screens.slice(0, 3).map((src, i) => (
+              <PhoneFrame
+                key={src}
+                src={src}
+                alt={`${name} screen ${i + 1}`}
+                priority={i === 0}
+                sizes="260px"
+                className={cn(
+                  "max-w-[230px]",
+                  i % 2 === 0 ? "-mb-24 sm:-mb-32" : "-mb-12 sm:-mb-16",
+                  i > 0 && "hidden sm:block"
+                )}
+              />
             ))}
           </div>
-        </aside>
+        ) : project.logoOnly ? (
+          <div className="flex items-center justify-center rounded-[32px] bg-subtle py-20 sm:py-28">
+            <Image
+              src={project.companyLogoImg}
+              alt={`${name} app icon`}
+              width={192}
+              height={192}
+              priority
+              className="h-36 w-36 rounded-[36px] shadow-[0_30px_60px_-20px_rgba(28,25,23,0.35)] sm:h-48 sm:w-48 sm:rounded-[44px]"
+            />
+          </div>
+        ) : (
+          <div className="rounded-[32px] bg-subtle p-4 sm:p-8">
+            <Image
+              src={project.companyLogoImg}
+              alt={`${name} screenshot`}
+              width={1080}
+              height={600}
+              className="block w-full rounded-2xl border border-border"
+              priority
+            />
+          </div>
+        )}
+      </section>
 
-        <article className="flex min-w-0 flex-[999_1_640px] flex-col gap-14">
-          <section id="problem" className="flex scroll-mt-24 flex-col gap-3.5">
-            <span className={eyebrow}>01 / The problem</span>
-            <h2 className={h2}>{cs.problem.title}</h2>
-            <p className="text-[17px] text-[#C9D1DC]">{cs.problem.body}</p>
-          </section>
+      {/* Body */}
+      <div className="mx-auto flex max-w-[760px] flex-col gap-20 pb-10">
+        <section className="flex flex-col gap-4">
+          <Eyebrow>The problem</Eyebrow>
+          <h2 className={h2}>{cs.problem.title}</h2>
+          <p className="text-[18px] leading-relaxed text-body">{cs.problem.body}</p>
+        </section>
 
-          <section id="architecture" className="flex scroll-mt-24 flex-col gap-[18px]">
-            <span className={eyebrow}>02 / Architecture</span>
+        <section className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>How it works</Eyebrow>
             <h2 className={h2}>{cs.architecture.title}</h2>
-            <figure className="flex flex-col gap-[18px] rounded-2xl border border-border bg-[#0D1117] p-5 sm:p-7">
-              <ol className="flex flex-wrap items-center gap-3" aria-label="Request flow">
-                {cs.architecture.flow.map((node, i) => (
-                  <li key={node.name} className="flex flex-[1_1_160px] items-center gap-3">
-                    <div
-                      className={
-                        node.highlight
-                          ? "flex-1 rounded-xl border border-[#1F3B38] bg-[#0E1A1A] p-3.5"
-                          : "flex-1 rounded-xl border border-input bg-card p-3.5"
-                      }
-                    >
-                      <div className="font-semibold">{node.name}</div>
-                      <div className="text-[13px] text-muted-foreground">{node.note}</div>
-                    </div>
-                    {i < cs.architecture.flow.length - 1 && (
-                      <span aria-hidden="true" className="font-mono text-primary">
-                        →
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-              <div className="grid gap-3 md:grid-cols-2">
-                {cs.architecture.pipelines.map((p) => (
+          </div>
+          <figure className="flex flex-col gap-6 rounded-[24px] border border-border bg-card p-6 sm:p-8">
+            <ol className="flex flex-col gap-3 sm:flex-row sm:items-stretch" aria-label="Flow">
+              {cs.architecture.flow.map((node, i) => (
+                <li key={node.name} className="flex flex-1 items-center gap-3">
                   <div
-                    key={p.label}
-                    className="flex flex-col gap-1.5 rounded-xl border border-dashed border-input p-4"
+                    className={
+                      node.highlight
+                        ? "flex-1 rounded-2xl bg-[#1C1917] p-4 text-[#FAFAF9]"
+                        : "flex-1 rounded-2xl border border-border bg-subtle p-4"
+                    }
                   >
-                    <span className="font-mono text-xs text-primary">{p.label}</span>
-                    <span className="text-sm text-[#C9D1DC]">{p.text}</span>
+                    <div className="text-[15px] font-medium">{node.name}</div>
+                    <div className={node.highlight ? "text-[13px] text-[#D6D3D1]" : "text-[13px] text-muted-foreground"}>
+                      {node.note}
+                    </div>
                   </div>
-                ))}
-              </div>
-            </figure>
-          </section>
-
-          <section id="decisions" className="flex scroll-mt-24 flex-col gap-[18px]">
-            <span className={eyebrow}>03 / Key decisions</span>
-            <h2 className={h2}>Trade-offs I made on purpose.</h2>
-            <div className="flex flex-col gap-3">
-              {cs.decisions.map((d) => (
-                <div key={d.title} className="flex flex-col gap-1.5 rounded-[14px] border border-border bg-card p-5">
-                  <h3 className="font-heading text-[19px] font-semibold">{d.title}</h3>
-                  <p className="text-[15px] text-[#AEB7C4]">{d.why}</p>
+                  {i < cs.architecture.flow.length - 1 && (
+                    <ArrowRight className="hidden h-4 w-4 shrink-0 text-muted-foreground sm:block" aria-hidden="true" />
+                  )}
+                </li>
+              ))}
+            </ol>
+            <div className="flex flex-col gap-4 border-t border-border pt-6">
+              {cs.architecture.pipelines.map((p) => (
+                <div key={p.label} className="grid gap-1 sm:grid-cols-[110px_1fr] sm:gap-4">
+                  <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground sm:pt-0.5">
+                    {p.label}
+                  </span>
+                  <span className="text-[15px] leading-relaxed text-body">{p.text}</span>
                 </div>
               ))}
             </div>
-          </section>
+          </figure>
+        </section>
 
-          {cs.code && (
-            <section id="code" className="flex scroll-mt-24 flex-col gap-3.5">
-              <span className={eyebrow}>04 / Code excerpt</span>
-              <pre className="overflow-x-auto rounded-[14px] border border-border bg-[#0D1117] p-5 font-mono text-[13.5px] leading-[1.7] text-[#C9D1DC]">
-                <span className="text-muted-foreground">{`// ${cs.code.file}\n`}</span>
-                {cs.code.snippet}
-              </pre>
-            </section>
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-[#1F3B38] bg-[#0E1716] p-7">
-            <span className="font-heading text-[22px] font-semibold">
-              Want this kind of ownership on your team?
-            </span>
-            <a
-              href={siteConfig.links.calendly}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-[10px] bg-primary px-[18px] py-3 font-semibold text-primary-foreground"
-            >
-              Let&apos;s talk
-            </a>
+        <section className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>Key decisions</Eyebrow>
+            <h2 className={h2}>Trade-offs I made on purpose.</h2>
           </div>
+          <ol className="flex flex-col">
+            {cs.decisions.map((d, i) => (
+              <li key={d.title} className="grid gap-2 border-t border-border py-6 sm:grid-cols-[48px_1fr]">
+                <span className="font-heading text-[17px] italic text-muted-foreground">0{i + 1}</span>
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="font-heading text-[22px] leading-snug">{d.title}</h3>
+                  <p className="text-[16px] leading-relaxed text-body">{d.why}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <nav
-            aria-label="More case studies"
-            className="flex flex-wrap justify-between gap-4 border-t border-[#1C222C] pt-6"
+        {cs.code && (
+          <section className="flex flex-col gap-4">
+            <Eyebrow>From the code</Eyebrow>
+            <pre className="overflow-x-auto rounded-[20px] bg-[#1C1917] p-6 font-mono text-[13.5px] leading-[1.7] text-[#E7E5E4]">
+              <span className="text-[#A8A29E]">{`// ${cs.code.file}\n`}</span>
+              {cs.code.snippet}
+            </pre>
+          </section>
+        )}
+
+        <div className="flex flex-col gap-6 rounded-[28px] bg-[#1C1917] p-8 text-[#FAFAF9] sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <span className="font-heading text-[28px] leading-tight">
+            Need this on your team?
+          </span>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center rounded-full bg-[#FAFAF9] px-6 py-3.5 text-[15px] font-medium text-[#1C1917] transition-opacity hover:opacity-90"
           >
-            <Link href="/projects" className="text-[#AEB7C4] hover:text-foreground">
-              ← All work
+            Let&apos;s talk
+          </Link>
+        </div>
+
+        <nav
+          aria-label="More case studies"
+          className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8"
+        >
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-[15px] text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All work
+          </Link>
+          {cs.next && (
+            <Link href={cs.next.href} className={btnPrimary}>
+              Next: {cs.next.label.split(" — ")[0]} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            {cs.next && (
-              <Link href={cs.next.href} className="font-semibold hover:text-primary">
-                Next: {cs.next.label} →
-              </Link>
-            )}
-          </nav>
-        </article>
+          )}
+        </nav>
       </div>
     </>
   );

@@ -24,7 +24,7 @@ type FormValues = z.infer<typeof formSchema>;
 type Status = { kind: "idle" | "sending" | "sent" | "error"; text?: string };
 
 const inputClass =
-  "w-full rounded-[10px] border border-input bg-background px-3.5 py-3 text-[15px] text-foreground placeholder:text-[#7D8796] focus:border-primary focus:outline-none";
+  "w-full rounded-xl border border-input bg-background px-4 py-3 text-[15px] text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -130,7 +130,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={sendViaWhatsApp}
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-primary px-5 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-foreground transition-opacity hover:opacity-90"
         >
           <FaWhatsapp className="h-5 w-5" aria-hidden="true" /> Send via WhatsApp
         </button>
@@ -154,7 +154,7 @@ export function ContactForm() {
         aria-live="polite"
         className={cn(
           "min-h-[1.5rem] text-[15px]",
-          status.kind === "sent" && "text-primary",
+          status.kind === "sent" && "text-success",
           status.kind === "error" && "text-red-400"
         )}
       >

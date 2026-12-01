@@ -22,7 +22,21 @@ export const contributionsUnsorted: contributionsInterface[] = [
     link: "https://github.com/TheOdinProject/curriculum/pulls?q=author%3AJaveedIshaq+is%3Amerged",
   },
 
-  // My Open Source Projects
+  // My Open Source Projects (Flutter first)
+  {
+    repo: "flutter-multi-language-and-light-dark-theme-with-riverpod-demo",
+    contibutionDescription:
+      "A Flutter demo app showcasing multi-language localization and light/dark theme switching using Riverpod state management. Open-source learning resource.",
+    repoOwner: "JaveedIshaq",
+    link: "https://github.com/JaveedIshaq/flutter-multi-language-and-light-dark-theme-with-riverpod-demo",
+  },
+  {
+    repo: "ai-plant-detection-app",
+    contibutionDescription:
+      "AI-powered plant detection and identification application. Open-source tool for plant enthusiasts using machine learning for species recognition.",
+    repoOwner: "JaveedIshaq",
+    link: "https://github.com/JaveedIshaq/ai-plant-detection-app",
+  },
   {
     repo: "ng-dev-folio",
     contibutionDescription:
@@ -71,20 +85,6 @@ export const contributionsUnsorted: contributionsInterface[] = [
       "A curated reference for terminal commands and their usage. Helps developers quickly access commands, improve CLI proficiency, and streamline their workflow.",
     repoOwner: "JaveedIshaq",
     link: "https://github.com/JaveedIshaq/awesome-terminal-commands",
-  },
-  {
-    repo: "ai-plant-detection-app",
-    contibutionDescription:
-      "AI-powered plant detection and identification application. Open-source tool for plant enthusiasts using machine learning for species recognition.",
-    repoOwner: "JaveedIshaq",
-    link: "https://github.com/JaveedIshaq/ai-plant-detection-app",
-  },
-  {
-    repo: "flutter-multi-language-and-light-dark-theme-with-riverpod-demo",
-    contibutionDescription:
-      "A Flutter demo app showcasing multi-language localization and light/dark theme switching using Riverpod state management. Open-source learning resource.",
-    repoOwner: "JaveedIshaq",
-    link: "https://github.com/JaveedIshaq/flutter-multi-language-and-light-dark-theme-with-riverpod-demo",
   },
 ];
 

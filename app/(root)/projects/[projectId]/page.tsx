@@ -1,26 +1,19 @@
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { Icons } from "@/components/common/icons";
 import { CaseStudyView } from "@/components/projects/case-study";
-import ProjectDescription from "@/components/projects/project-description";
-import { buttonVariants } from "@/components/ui/button";
-import ChipContainer from "@/components/ui/chip-container";
-import CustomTooltip from "@/components/ui/custom-tooltip";
+import { Eyebrow } from "@/components/site/section-heading";
 import { Projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
-import { cn, formatDateFromObj } from "@/lib/utils";
-import profileImg from "@/public/mydp.jpeg";
 
 interface ProjectPageProps {
   params: Promise<{
     projectId: string;
   }>;
 }
-
-const githubUsername = "javeedishaq";
 
 export function generateStaticParams() {
   return Projects.map((project) => ({
@@ -56,7 +49,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
 export default async function Project({ params }: ProjectPageProps) {
   const { projectId } = await params;
-  let project = Projects.find((val) => val.id === projectId);
+  const project = Projects.find((val) => val.id === projectId);
   if (!project) {
     redirect("/projects");
   }
@@ -65,129 +58,88 @@ export default async function Project({ params }: ProjectPageProps) {
     return <CaseStudyView project={project} />;
   }
 
+  const [name, subtitle] = project.companyName.split(" — ");
+  const links = [
+    ...(project.storeLinks ?? []),
+    ...(!project.storeLinks && project.websiteLink ? [{ label: "Live site", href: project.websiteLink }] : []),
+    ...(project.githubLink ? [{ label: "Source code", href: project.githubLink }] : []),
+  ];
+
   return (
-    <article className="container relative max-w-3xl py-6 lg:py-10">
+    <article className="mx-auto max-w-[760px] pb-10 pt-10">
       <Link
         href="/projects"
-        className={cn(
-          buttonVariants({ variant: "ghost" }),
-          "absolute left-[-200px] top-14 hidden xl:inline-flex"
-        )}
+        className="inline-flex items-center gap-1.5 py-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground"
       >
-        <Icons.chevronLeft className="mr-2 h-4 w-4" />
-        All Projects
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All work
       </Link>
-      <div>
-        <time
-          dateTime={Date.now().toString()}
-          className="block text-sm text-muted-foreground"
-        >
-          {formatDateFromObj(project.startDate)}
-        </time>
-        <h1 className="flex items-center justify-between mt-2 font-heading text-4xl leading-tight lg:text-5xl">
-          {project.companyName}
-          <div className="flex items-center">
-            {project.githubLink && (
-              <CustomTooltip text="Link to the source code.">
-                <Link href={project.githubLink} target="_blank">
-                  <Icons.gitHub className="w-6 ml-4 text-muted-foreground hover:text-foreground" />
-                </Link>
-              </CustomTooltip>
-            )}
-            {project.websiteLink && (
-              <CustomTooltip text="Please note that some project links may be temporarily unavailable.">
-                <Link href={project.websiteLink} target="_blank">
-                  <Icons.externalLink className="w-6 ml-4 text-muted-foreground hover:text-foreground " />
-                </Link>
-              </CustomTooltip>
-            )}
-          </div>
-        </h1>
-        <ChipContainer textArr={project.category} />
-        <div className="mt-4 flex space-x-4">
-          <Link
-            href={siteConfig.links.github}
-            className="flex items-center space-x-2 text-sm"
-          >
-            <Image
-              src={profileImg}
-              alt={"javeed"}
-              width={42}
-              height={42}
-              className="rounded-full bg-background"
-            />
 
-            <div className="flex-1 text-left leading-tight">
-              <p className="font-medium">{"Javeed Ishaq"}</p>
-              <p className="text-[12px] text-muted-foreground">
-                @{siteConfig.username}
-              </p>
-            </div>
-          </Link>
+      <header className="flex flex-col gap-6 pb-12 pt-10">
+        <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-[22px] border border-border bg-card">
+          <Image
+            src={project.icon ?? project.companyLogoImg}
+            alt={`${name} logo`}
+            width={80}
+            height={80}
+            className="h-full w-full object-cover"
+            priority
+          />
         </div>
-      </div>
-
-      <Image
-        src={project.companyLogoImg}
-        alt={project.companyName}
-        width={720}
-        height={405}
-        className="my-8 rounded-md border bg-muted transition-colors"
-        priority
-      />
-
-      <div className="mb-7 ">
-        <h2 className="inline-block font-heading text-3xl leading-tight lg:text-3xl mb-2">
-          Tech Stack
-        </h2>
-        <ChipContainer textArr={project.techStack} />
-      </div>
-
-      <div className="mb-7 ">
-        <h2 className="inline-block font-heading text-3xl leading-tight lg:text-3xl mb-2">
-          Description
-        </h2>
-        <ProjectDescription
-          paragraphs={project.descriptionDetails.paragraphs}
-          bullets={project.descriptionDetails.bullets}
-        />
-      </div>
-
-      <div className="mb-7 ">
-        <h2 className="inline-block font-heading text-3xl leading-tight lg:text-3xl mb-5">
-          Page Info
-        </h2>
-        {project.pagesInfoArr.map((page, ind) => (
-          <div key={ind}>
-            <h3 className="flex items-center font-heading text-xl leading-tight lg:text-xl mt-3">
-              <Icons.star className="h-5 w-5 mr-2" /> {page.title}
-            </h3>
-            <div>
-              <p>{page.description}</p>
-              {page.imgArr.map((img, ind) => (
-                <Image
-                  src={img}
-                  key={ind}
-                  alt={img}
-                  width={720}
-                  height={405}
-                  className="my-4 rounded-md border bg-muted transition-colors"
-                  priority
-                />
-              ))}
-            </div>
+        <h1 className="font-heading text-[44px] font-normal leading-[1.05] tracking-[-0.025em] sm:text-[56px]">
+          {name}
+        </h1>
+        {subtitle && <p className="-mt-3 text-xl text-muted-foreground">{subtitle}</p>}
+        <p className="text-lg leading-relaxed text-body sm:text-xl">{project.shortDescription}</p>
+        <dl className="grid gap-6 border-t border-border pt-8 sm:grid-cols-2">
+          <div className="flex flex-col gap-1">
+            <dt className="text-[13px] text-muted-foreground">Stack</dt>
+            <dd className="text-[15px] font-medium">{project.techStack.join(" · ")}</dd>
           </div>
-        ))}
-      </div>
+          {links.length > 0 && (
+            <div className="flex flex-col gap-1">
+              <dt className="text-[13px] text-muted-foreground">Links</dt>
+              <dd className="flex flex-wrap gap-x-4 text-[15px] font-medium">
+                {links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-0.5 underline-offset-4 hover:underline"
+                  >
+                    {l.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )}
+        </dl>
+      </header>
 
-      <hr className="mt-12" />
-      <div className="flex justify-center py-6 lg:py-10">
+      <section className="flex flex-col gap-5 border-t border-border pt-12">
+        <Eyebrow>What I built</Eyebrow>
+        {project.descriptionDetails.paragraphs.map((p, i) => (
+          <p key={i} className="text-[18px] leading-relaxed text-body">
+            {p}
+          </p>
+        ))}
+        <ul className="mt-2 flex flex-col">
+          {project.descriptionDetails.bullets.map((b, i) => (
+            <li key={i} className="border-t border-border py-4 text-[16px] leading-relaxed text-body">
+              {b}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="mt-16 flex flex-col gap-6 rounded-[28px] bg-[#1C1917] p-8 text-[#FAFAF9] sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <span className="font-heading text-[28px] leading-tight">Need this on your team?</span>
         <Link
-          href="/projects"
-          className={cn(buttonVariants({ variant: "ghost" }))}
+          href="/contact"
+          className="inline-flex items-center justify-center rounded-full bg-[#FAFAF9] px-6 py-3.5 text-[15px] font-medium text-[#1C1917] transition-opacity hover:opacity-90"
         >
-          <Icons.chevronLeft className="mr-2 h-4 w-4" />
-          All Projects
+          Let&apos;s talk
         </Link>
       </div>
     </article>

@@ -11,11 +11,12 @@ import { cn } from "@/lib/utils";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 text-foreground">
-      <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-primary font-heading text-[15px] font-bold text-primary-foreground">
-        JI
-      </span>
-      <span className="font-heading text-[17px] font-semibold">
+    <Link
+      href="/"
+      className="flex items-baseline gap-2 text-foreground"
+      aria-label={`${siteConfig.authorName}, home`}
+    >
+      <span className="font-heading text-[22px] font-medium tracking-[-0.01em]">
         {siteConfig.authorName}
       </span>
     </Link>
@@ -32,10 +33,10 @@ export function SiteHeader() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-transparent bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-6 py-4"
+        className="mx-auto flex max-w-page items-center justify-between gap-4 px-6 py-5"
       >
         <Logo />
 
@@ -46,10 +47,10 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "rounded-lg px-3.5 py-2.5 text-[15px] transition-colors hover:text-foreground",
+                "rounded-full px-4 py-2 text-[15px] transition-colors duration-200 hover:text-foreground",
                 isActive(item.href)
-                  ? "font-semibold text-foreground"
-                  : "text-[#AEB7C4]"
+                  ? "bg-subtle text-foreground"
+                  : "text-muted-foreground"
               )}
             >
               {item.title}
@@ -57,28 +58,26 @@ export function SiteHeader() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           <a
             href={siteConfig.resume}
             target="_blank"
             rel="noreferrer"
-            className="rounded-[10px] border border-input px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-muted-foreground"
+            className="rounded-full px-4 py-2 text-[15px] text-foreground underline-offset-4 transition-colors hover:underline"
           >
             Resume
           </a>
-          <a
-            href={siteConfig.links.calendly}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-[10px] bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          <Link
+            href="/contact"
+            className="rounded-full bg-primary px-5 py-2.5 text-[15px] font-medium text-primary-foreground transition-opacity duration-200 hover:opacity-85"
           >
-            Book a call
-          </a>
+            Hire me
+          </Link>
         </div>
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-lg border border-input md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -98,32 +97,31 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "border-b border-border/60 py-3.5 text-base",
-                  isActive(item.href) ? "font-semibold" : "text-[#AEB7C4]"
+                  "border-b border-border py-4 font-heading text-2xl",
+                  isActive(item.href) ? "text-foreground" : "text-body"
                 )}
               >
                 {item.title}
               </Link>
             ))}
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-6 grid grid-cols-2 gap-3">
             <a
               href={siteConfig.resume}
               target="_blank"
               rel="noreferrer"
-              className="rounded-[10px] border border-input px-4 py-3 text-center text-sm font-medium"
+              className="rounded-full border border-input px-4 py-3 text-center text-[15px]"
             >
               Resume
             </a>
-            <a
-              href={siteConfig.links.calendly}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-[10px] bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
+            <Link
+              href="/contact"
+              className="rounded-full bg-primary px-4 py-3 text-center text-[15px] font-medium text-primary-foreground"
             >
-              Book a call
-            </a>
+              Hire me
+            </Link>
           </div>
         </div>
       )}

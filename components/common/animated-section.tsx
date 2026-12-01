@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface AnimatedSectionProps {
@@ -19,13 +19,22 @@ export const AnimatedSection = ({
   id,
 }: AnimatedSectionProps) => {
   const directionOffset = {
-    up: { y: 50 },
-    down: { y: -50 },
-    left: { x: 50 },
-    right: { x: -50 },
+    up: { y: 12 },
+    down: { y: -12 },
+    left: { x: 12 },
+    right: { x: -12 },
   };
 
+  const reduce = useReducedMotion();
   const initialOffset = directionOffset[direction];
+
+  if (reduce) {
+    return (
+      <div id={id} className={className}>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <motion.div
@@ -37,12 +46,12 @@ export const AnimatedSection = ({
         x: 0,
         y: 0,
         transition: {
-          duration: 0.8,
+          duration: 0.4,
           delay,
           ease: "easeOut" as const,
         },
       }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, margin: "-80px" }}
     >
       {children}
     </motion.div>
