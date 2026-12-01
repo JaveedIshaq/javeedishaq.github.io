@@ -34,7 +34,7 @@ export const experiences: ExperienceInterface[] = [
       "WarrantIQ (own product): AI receipt scanning, on-device reminders, claim PDFs and a home-screen widget, live on Google Play.",
     ],
     skills: ["Flutter", "Dart", "Riverpod", "Supabase", "PostgreSQL", "Gemini", "Next.js"],
-    companyUrl: "https://alchemify.space",
+    companyUrl: "https://www.alchemifyspace.com",
   },
   {
     id: "crunch-africa-2",

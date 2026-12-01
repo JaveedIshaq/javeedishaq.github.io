@@ -19,10 +19,10 @@ export const siteConfig = {
   company: {
     name: "Alchemify Space",
     legalName: "ALCHEMIFYSPACE (SMC-PRIVATE) LIMITED",
-    url: "https://alchemify.space",
+    url: "https://www.alchemifyspace.com",
     role: "Founder",
     description:
-      "Flutter + AI studio: white-label mobile development, AI features for existing apps, and ready-made app templates.",
+      "Flutter + AI app studio for agencies: white-label mobile development, AI features for existing apps, and ready-made app templates.",
     foundingDate: "2026-09-21",
   },
   links: {

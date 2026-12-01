@@ -79,7 +79,7 @@ export default function ContactPage() {
             </a>
           ))}
           <p className="px-1 pt-2 text-sm text-muted-foreground">
-            WhatsApp is the business line of {siteConfig.company.name}, my Flutter studio.
+            WhatsApp is the business line of {siteConfig.company.name}, my Flutter + AI app studio.
           </p>
         </aside>
       </div>
