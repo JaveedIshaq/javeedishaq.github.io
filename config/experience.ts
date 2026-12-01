@@ -133,3 +133,17 @@ export const experiences: ExperienceInterface[] = [
     logo: "/eeizo.jpeg",
   },
 ];
+
+/** Mirrors "Education & Languages" on the Flutter resume. */
+export const education = [
+  {
+    school: "Virtual University of Pakistan",
+    detail: "Master of Computer Science (MCS) coursework",
+    years: "2011 – 2014",
+  },
+  {
+    school: "Bahauddin Zakariya University",
+    detail: "Bachelor of Arts (B.A.)",
+    years: "",
+  },
+];
