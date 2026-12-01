@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     absolute: "Javeed Ishaq — Senior Flutter Engineer (Full-Stack)",
   },
   description:
-    "Senior Flutter engineer with 6+ years of Flutter. Production iOS and Android apps with payments, bookings, real-time tracking and AI features, plus the Supabase, Laravel or Node.js backend behind them.",
+    "Senior Flutter engineer with 6+ years of Flutter. Production iOS and Android apps with payments, bookings, real-time tracking and AI features, plus the Supabase or Node.js backend behind them.",
   alternates: {
     canonical: "/",
   },
@@ -77,7 +77,7 @@ export default function IndexPage() {
         worksFor: { "@id": `${siteConfig.company.url}/#organization` },
         knowsAbout: [
           "Flutter", "Dart", "Riverpod", "BLoC", "Clean Architecture", "Mobile App Development",
-          "iOS", "Android", "Supabase", "Firebase", "PostgreSQL", "Laravel", "REST APIs",
+          "iOS", "Android", "Supabase", "Firebase", "PostgreSQL", "Node.js", "REST APIs",
           "Payment Gateway Integration", "Gemini API",
         ],
         sameAs: [
@@ -123,7 +123,7 @@ export default function IndexPage() {
           </h1>
 
           <p className="max-w-[560px] text-lg leading-relaxed text-body sm:text-xl">
-            Six years of Flutter, nine in software. I build production iOS and Android apps with
+            Six years of Flutter. I build production iOS and Android apps with
             payments, bookings, real-time tracking and AI, for teams in the UK, South Africa,
             South Korea and beyond.
           </p>
@@ -288,7 +288,7 @@ export default function IndexPage() {
           <div className="flex flex-col gap-5">
             <SectionHeading eyebrow="Experience" title="Remote since 2020, on three continents." id="exp-h" />
             <p className="text-[17px] leading-relaxed text-body">
-              Long engagements, not one-off gigs: over four years with Crunch Africa, a year
+              Long engagements, not one-off gigs: three and a half years at Crunch Africa (rejoined part-time in 2024), a year
               placed with Hyperhire in South Korea, and my own studio,{" "}
               <a
                 href={siteConfig.company.url}

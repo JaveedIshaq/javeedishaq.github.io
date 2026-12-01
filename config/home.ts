@@ -3,7 +3,7 @@
 
 export const heroStats = [
   { value: "6+ yrs", label: "Flutter in production" },
-  { value: "7,275+", label: "Stack Overflow reputation" },
+  { value: "7.2K+", label: "Stack Overflow reputation" },
   { value: "10k+", label: "users on one app · 4.8★" },
   { value: "~300 ms", label: "AI plant ID, down from ~8 s" },
 ];
@@ -13,7 +13,7 @@ export const workedWith = [
   "Crunch Africa",
   "Hyperhire",
   "Alchemify Space",
-  "Clients in the UK, Canada, South Africa, South Korea & India",
+  "Clients in the UK, South Africa, South Korea & India",
 ];
 
 export interface FeaturedWork {
@@ -134,7 +134,7 @@ export const skillGroups = [
 ];
 
 export const community = [
-  { title: "Stack Overflow", text: "7,275+ reputation in Dart & Flutter · 5M+ people reached" },
+  { title: "Stack Overflow", text: "7.2K+ reputation in Dart & Flutter · 5M+ people reached" },
   { title: "GDG Live Pakistan", text: "Core team · technical speaker" },
   { title: "Remotebase Hackfest", text: "Team lead" },
   { title: "Mentoring", text: "Volunteer Flutter developer, Zena Tamkin (women in tech)" },

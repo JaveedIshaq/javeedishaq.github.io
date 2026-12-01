@@ -3,7 +3,7 @@ export const siteConfig = {
   authorName: "Javeed Ishaq",
   username: "javeedishaq",
   description:
-    "Javeed Ishaq is a senior Flutter engineer from Pakistan with 6+ years of Flutter and 9 years in software. He ships production iOS and Android apps (payments, bookings, real-time tracking, offline sync, AI features) and builds the Supabase, Laravel or Node.js backend behind them.",
+    "Javeed Ishaq is a senior Flutter engineer from Pakistan with 6+ years of Flutter. He ships production iOS and Android apps (payments, bookings, real-time tracking, offline sync, AI features) and builds the Supabase or Node.js backend behind them.",
   url: "https://www.javeedishaq.com",
   email: "ishaqjaveed1@gmail.com",
   resume: "/javeed-ishaq-resume.pdf",
@@ -49,7 +49,6 @@ export const siteConfig = {
     "Clean Architecture",
     "Supabase",
     "Firebase",
-    "Laravel",
     "Node.js",
     "Full Stack Mobile Developer",
     "AI features in apps",

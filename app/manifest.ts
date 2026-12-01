@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Javeed Ishaq Portfolio",
     short_name: "Javeed Ishaq",
-    description: "Javeed Ishaq — Senior Flutter Engineer (Full-Stack) · Flutter · Dart · Supabase · Laravel",
+    description: "Javeed Ishaq — Senior Flutter Engineer (Full-Stack) · Flutter · Dart · Supabase · Node.js · AI features in apps",
     start_url: "/",
     display: "standalone",
     background_color: "#FAFAF9",

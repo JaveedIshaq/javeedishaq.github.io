@@ -18,7 +18,7 @@ export const skills: skillsInterface[] = [
   {
     name: "Dart",
     description:
-      "BLoC, Riverpod and Clean Architecture; 7,275+ Stack Overflow reputation answering Dart and Flutter questions.",
+      "BLoC, Riverpod and Clean Architecture; 7.2K+ Stack Overflow reputation answering Dart and Flutter questions.",
     icon: Icons.dart,
   },
   {

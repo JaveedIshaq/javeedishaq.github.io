@@ -26,7 +26,6 @@ export const experiences: ExperienceInterface[] = [
       "Shipped plantUSA, an AI plant identifier live on the App Store and Google Play: a Flutter + Supabase app that turns a plant photo into species details and a disease diagnosis. A pgvector lookup cut identification from ~8 s to ~300 ms.",
       "Built an AI room visualiser for a UK fireplace retailer: a Flutter (Riverpod) staff app where agents photograph a customer's room and see the selected product rendered into it, backed by Supabase and a Next.js admin. Shipped regular store releases.",
       "Built Kridaz, a sports venue booking app live on Google Play: Flutter player and venue-owner app on Supabase with a Next.js admin. Slot booking without double-booking, Razorpay checkout with webhooks, notifications and phone OTP sign-in.",
-      "Delivered Laravel 12/13 backends for 4 client projects in Canada (driver portal, client portal, company websites), deployed on Hostinger with CI/CD.",
     ],
     achievements: [
       "plantUSA: strict JSON diagnosis (health status, disease name, confidence) rendered straight into the Flutter UI, with a fallback to full model detection.",
@@ -34,14 +33,14 @@ export const experiences: ExperienceInterface[] = [
       "Kridaz: Postgres exclusion constraints block double-booking; safe payment retries, GST invoices and QR entry passes.",
       "WarrantIQ (own product): AI receipt scanning, on-device reminders, claim PDFs and a home-screen widget, live on Google Play.",
     ],
-    skills: ["Flutter", "Dart", "Riverpod", "Supabase", "PostgreSQL", "Laravel", "Gemini", "Next.js"],
+    skills: ["Flutter", "Dart", "Riverpod", "Supabase", "PostgreSQL", "Gemini", "Next.js"],
     companyUrl: "https://alchemify.space",
   },
   {
     id: "crunch-africa-2",
-    position: "Product Engineer (Flutter, Full-Stack)",
+    position: "Product Engineer (Flutter, Full-Stack), Part-time",
     company: "Crunch Africa",
-    location: "Johannesburg, South Africa (Remote)",
+    location: "Johannesburg, South Africa (Remote) · rejoined",
     startDate: new Date("2024-12-01"),
     endDate: "Present",
     description: [

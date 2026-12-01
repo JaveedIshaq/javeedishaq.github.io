@@ -27,7 +27,7 @@ export const pagesConfig: PagesConfig = {
     metadata: {
       title: "Tech Stack",
       description:
-        "The tools Javeed Ishaq uses in production: Flutter, Dart, Riverpod, BLoC, Clean Architecture, Supabase, Firebase, PostgreSQL, Laravel, REST APIs, Gemini and OpenAI.",
+        "The tools Javeed Ishaq uses in production: Flutter, Dart, Riverpod, BLoC, Clean Architecture, Supabase, Firebase, PostgreSQL, Node.js, REST APIs, Gemini and OpenAI.",
     },
   },
   projects: {
@@ -75,7 +75,7 @@ export const pagesConfig: PagesConfig = {
   },
   experience: {
     title: "Experience",
-    description: "Nine years in software, six of them in Flutter. Remote since 2020 with teams on three continents.",
+    description: "Six years of Flutter in production. Remote since 2020 with teams on three continents.",
     metadata: {
       title: "Experience",
       description:
