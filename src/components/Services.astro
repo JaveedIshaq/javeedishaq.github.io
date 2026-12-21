@@ -1,0 +1,98 @@
+---
+import { services } from "../data/site";
+---
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>How I can help</p>
+      <h2 class="display" data-split>One engineer, <em>the whole app.</em></h2>
+    </div>
+
+    <ol class="services__list">
+      {
+        services.map((s) => (
+          <li class="service" data-reveal>
+            <span class="service__no">{s.no}</span>
+            <h3 class="service__title display">{s.title}</h3>
+            <div class="service__body">
+              <p>{s.text}</p>
+              <ul class="service__tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
+            </div>
+            <span class="service__fill" aria-hidden="true" />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services__list {
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .service {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(2rem, 4vw, 3.25rem) 0;
+    border-bottom: 1px solid var(--line);
+    isolation: isolate;
+  }
+  @media (min-width: 900px) {
+    .service {
+      grid-template-columns: 6rem 1.2fr 1fr;
+      align-items: start;
+      padding-inline: 1.5rem;
+    }
+  }
+  .service__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--ink-3);
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.7s var(--ease);
+  }
+  .service:hover .service__fill {
+    transform: scaleY(1);
+  }
+  .service__no {
+    font-family: var(--f-mono);
+    font-size: 0.8rem;
+    color: var(--brass);
+    padding-top: 0.9rem;
+  }
+  .service__title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1;
+    transition: transform 0.7s var(--ease), color 0.7s var(--ease);
+  }
+  .service:hover .service__title {
+    transform: translateX(0.5rem);
+    color: var(--brass-soft);
+  }
+  .service__body p {
+    color: var(--ivory-dim);
+    max-width: 30rem;
+  }
+  .service__tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+  .service__tags li {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    color: var(--ivory-dim);
+  }
+</style>

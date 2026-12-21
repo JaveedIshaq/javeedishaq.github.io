@@ -1,0 +1,441 @@
+---
+import "../styles/global.css";
+import { site, socials } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Show the 0–100 preloader (home page only; once per visit). */
+  loader?: boolean;
+}
+const { title = site.title, description = site.description, image = site.ogImage, loader = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const navLinks = [
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Process", href: "/#process" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Résumé", href: "/resume" },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  image: `${site.url}/img/portrait.png`,
+  address: { "@type": "PostalAddress", addressLocality: "Sahiwal", addressCountry: "PK" },
+  worksFor: { "@type": "Organization", name: site.company.name, url: site.company.url },
+  sameAs: socials.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0d0c0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@javeedishaq" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          if (sessionStorage.getItem("pt")) { d.classList.add("pt-in"); sessionStorage.removeItem("pt"); }
+          if (sessionStorage.getItem("seen")) d.classList.add("seen");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    {
+      loader && (
+        <div class="loader" aria-hidden="true">
+          <div class="loader__inner">
+            <span class="loader__name">Javeed Ishaq</span>
+            <span class="loader__count">
+              <span class="loader__num">0</span>%
+            </span>
+          </div>
+          <div class="loader__bar">
+            <span />
+          </div>
+        </div>
+      )
+    }
+
+    <!-- Page transition curtain -->
+    <div class="curtain" aria-hidden="true"><span class="curtain__mark">J<i>I</i></span></div>
+
+    <!-- Cursor -->
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__ring"><span class="cursor__label">View</span></div>
+      <div class="cursor__dot"></div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav">
+      <div class="nav__inner">
+        <a href="/" class="nav__logo" data-magnetic aria-label="Javeed Ishaq — home">
+          <span>J</span><span class="nav__logo-i">I</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          {navLinks.map((l) => <a href={l.href} class="ulink">{l.label}</a>)}
+        </nav>
+        <div class="nav__right">
+          <a href={site.calendly} target="_blank" rel="noopener" class="pill nav__status"><span class="live-dot"></span>Book a call</a>
+          <button class="nav__menu" aria-expanded="false" aria-controls="menu" data-magnetic>
+            <span class="nav__menu-lines"><i></i><i></i></span>
+            <span class="nav__menu-text">Menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" aria-hidden="true">
+      <div class="menu__bg"></div>
+      <div class="menu__content wrap">
+        <nav class="menu__links" aria-label="Menu">
+          {
+            navLinks.map((l, i) => (
+              <a href={l.href} class="menu__link">
+                <span class="menu__no">0{i + 1}</span>
+                <span class="menu__word">{l.label}</span>
+              </a>
+            ))
+          }
+        </nav>
+        <div class="menu__foot">
+          <a href={`mailto:${site.email}`} class="ulink">{site.email}</a>
+          <div class="menu__socials">
+            {socials.slice(0, 4).map((s) => <a href={s.href} target="_blank" rel="noopener" class="ulink">{s.label}</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <script>
+      import "../scripts/motion.ts";
+    </script>
+  </body>
+</html>
+
+<style>
+  /* ---------- Loader ---------- */
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--ink-2);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--pad);
+    clip-path: inset(0 0 0 0);
+  }
+  .loader__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+  .loader__name {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    color: var(--ivory-dim);
+  }
+  .loader__count {
+    font-family: var(--f-display);
+    font-weight: 200;
+    font-size: clamp(5rem, 18vw, 16rem);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .loader__bar {
+    margin-top: 1.5rem;
+    height: 1px;
+    background: var(--line);
+  }
+  .loader__bar span {
+    display: block;
+    height: 100%;
+    background: var(--brass);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  :global(.seen) .loader {
+    display: none;
+  }
+
+  /* ---------- Page transition ---------- */
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    background: var(--ink-2);
+    display: grid;
+    place-items: center;
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+  :global(.pt-in) .curtain {
+    transform: translateY(0);
+  }
+  .curtain__mark {
+    font-family: var(--f-display);
+    font-size: 3rem;
+    font-weight: 300;
+  }
+  .curtain__mark i {
+    color: var(--brass);
+  }
+
+  /* ---------- Cursor ---------- */
+  .cursor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 150;
+    mix-blend-mode: difference;
+  }
+  .cursor__dot,
+  .cursor__ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    translate: -50% -50%;
+    opacity: 0;
+  }
+  .cursor__dot {
+    width: 6px;
+    height: 6px;
+    background: var(--ivory);
+  }
+  .cursor__ring {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--ivory);
+    display: grid;
+    place-items: center;
+    transition: width 0.45s var(--ease), height 0.45s var(--ease), background 0.45s var(--ease),
+      border-color 0.45s var(--ease);
+  }
+  .cursor__label {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  :global(.cursor--link) .cursor__ring {
+    width: 64px;
+    height: 64px;
+    background: rgba(238, 232, 220, 0.1);
+  }
+  :global(.cursor--view) .cursor__ring {
+    width: 96px;
+    height: 96px;
+    background: var(--ivory);
+  }
+  :global(.cursor--view) .cursor__label {
+    opacity: 1;
+  }
+  :global(.cursor--view) .cursor__dot {
+    opacity: 0 !important;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .cursor {
+      display: none;
+    }
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 120;
+    padding-block: 1.25rem;
+    transition: transform 0.6s var(--ease);
+  }
+  :global(.nav--hidden) {
+    transform: translateY(-110%);
+  }
+  .nav__inner {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav__logo {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    display: grid;
+    grid-auto-flow: column;
+    place-content: center;
+    font-family: var(--f-display);
+    font-size: 1.15rem;
+    backdrop-filter: blur(10px);
+    background: rgba(13, 12, 11, 0.4);
+  }
+  .nav__logo-i {
+    font-style: italic;
+    color: var(--brass);
+  }
+  .nav__links {
+    display: none;
+    gap: 1.75rem;
+    font-size: 0.9rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+    background: rgba(13, 12, 11, 0.45);
+  }
+  .nav__right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .nav__status {
+    display: none;
+    backdrop-filter: blur(10px);
+    background: rgba(13, 12, 11, 0.4);
+  }
+  .nav__menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    height: 3rem;
+    padding-inline: 1.1rem;
+    border-radius: 99px;
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .nav__menu-lines {
+    display: grid;
+    gap: 5px;
+    width: 16px;
+  }
+  .nav__menu-lines i {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.5s var(--ease);
+  }
+  :global(.menu-open) .nav__menu-lines i:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  :global(.menu-open) .nav__menu-lines i:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+  @media (min-width: 960px) {
+    .nav__links {
+      display: flex;
+    }
+    .nav__status {
+      display: inline-flex;
+    }
+    .nav__menu {
+      display: none;
+    }
+  }
+
+  /* ---------- Fullscreen menu ---------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  :global(.menu-open) .menu {
+    pointer-events: auto;
+  }
+  .menu__bg {
+    position: absolute;
+    inset: 0;
+    background: var(--ink-2);
+    clip-path: circle(0% at calc(100% - 3rem) 2.75rem);
+  }
+  .menu__content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 7rem;
+    padding-bottom: 2rem;
+  }
+  .menu__links {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    overflow: hidden;
+  }
+  .menu__no {
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: var(--brass);
+  }
+  .menu__word {
+    display: block;
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(3.25rem, 14vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .menu__foot {
+    display: grid;
+    gap: 1rem;
+    color: var(--ivory-dim);
+    font-size: 0.9rem;
+  }
+  .menu__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+</style>

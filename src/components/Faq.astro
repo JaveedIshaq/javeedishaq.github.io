@@ -1,0 +1,91 @@
+---
+import { faq } from "../data/site";
+---
+
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>Questions</p>
+      <h2 class="display" data-split>Before you <em>ask.</em></h2>
+    </div>
+
+    <div class="faq__list">
+      {
+        faq.map((item) => (
+          <details class="faq__item" data-reveal>
+            <summary>
+              <span class="faq__q">{item.q}</span>
+              <span class="faq__icon" aria-hidden="true" />
+            </summary>
+            <p class="faq__a">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__list {
+    border-top: 1px solid var(--line);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__item summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.4rem, 2.5vw, 2rem) 0;
+    cursor: pointer;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__q {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(1.3rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    transition: color 0.4s var(--ease);
+  }
+  .faq__item summary:hover .faq__q,
+  .faq__item[open] .faq__q {
+    color: var(--brass-soft);
+  }
+  .faq__icon {
+    position: relative;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+  }
+  .faq__icon::before,
+  .faq__icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 1px;
+    background: currentColor;
+    translate: -50% -50%;
+    transition: rotate 0.4s var(--ease);
+  }
+  .faq__icon::after {
+    rotate: 90deg;
+  }
+  .faq__item[open] .faq__icon::after {
+    rotate: 0deg;
+  }
+  .faq__a {
+    max-width: 44rem;
+    padding-bottom: 2rem;
+    color: var(--ivory-dim);
+    line-height: 1.6;
+  }
+</style>

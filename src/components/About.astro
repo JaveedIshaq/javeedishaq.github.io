@@ -1,0 +1,158 @@
+---
+import { stats, clients } from "../data/site";
+---
+
+<section class="section about" id="about">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>About</p>
+
+    <p class="about__statement display" data-scrub-words>
+      You know your customers. I handle <em>everything technical</em> — and explain it in plain words. Six years in, I
+      still care most about the parts your users feel: bookings that never double-book, apps that keep working on
+      bad networks, and AI that gives <em>a straight answer.</em>
+    </p>
+
+    <div class="about__grid">
+      <figure class="about__photo" data-clip-reveal>
+        <img src="/img/desk.jpg" alt="Javeed Ishaq at his desk in Sahiwal" width="760" height="600" loading="lazy" />
+        <figcaption><span>Sahiwal, PK</span><span>GMT+5</span></figcaption>
+      </figure>
+
+      <div class="about__side">
+        <dl class="stats">
+          {
+            stats.map((s) => (
+              <div class="stat" data-reveal>
+                <dt class="stat__label">{s.label}</dt>
+                <dd class="stat__value display">
+                  {s.prefix}
+                  <span data-count={s.value} data-decimals={s.decimals ?? 0}>
+                    {s.value}
+                  </span>
+                  {s.suffix}
+                  {s.unit && <small>{s.unit}</small>}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="about__shipped" data-reveal>
+          <p class="eyebrow">Shipped for</p>
+          <ul>{clients.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about__statement {
+    margin-top: 2.5rem;
+    font-size: clamp(2rem, 4.6vw, 4.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 22ch;
+  }
+  @media (min-width: 900px) {
+    .about__statement {
+      max-width: 24ch;
+    }
+  }
+
+  .about__grid {
+    margin-top: clamp(4rem, 9vw, 8rem);
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+  @media (min-width: 900px) {
+    .about__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+  .about__photo {
+    position: relative;
+    aspect-ratio: 760 / 600;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .about__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.75) contrast(1.05);
+  }
+  .about__photo figcaption {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .about__photo figcaption span {
+    padding: 0.4rem 0.75rem;
+    border-radius: 99px;
+    background: rgba(13, 12, 11, 0.55);
+    backdrop-filter: blur(8px);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .stat {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+  .stat:nth-child(odd) {
+    padding-right: 1.25rem;
+    border-right: 1px solid var(--line);
+  }
+  .stat:nth-child(even) {
+    padding-left: 1.5rem;
+  }
+  .stat__value {
+    font-size: clamp(2.8rem, 5.5vw, 4.75rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat__value small {
+    font-size: 0.4em;
+    margin-left: 0.15em;
+    color: var(--brass-soft);
+    font-style: italic;
+  }
+  .stat__label {
+    font-size: 0.88rem;
+    color: var(--ivory-dim);
+  }
+
+  .about__shipped {
+    margin-top: 2.5rem;
+  }
+  .about__shipped ul {
+    list-style: none;
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .about__shipped li {
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    font-size: 0.9rem;
+  }
+
+</style>

@@ -1,0 +1,46 @@
+---
+import { site, socials } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer wrap">
+  <div class="footer__socials">
+    {socials.map((s) => <a href={s.href} target="_blank" rel="noopener" class="ulink">{s.label}</a>)}
+  </div>
+  <div class="footer__bottom">
+    <p>© {year} {site.name} · <a href={site.company.url} target="_blank" rel="noopener" class="ulink">{site.company.name}</a></p>
+    <a href="/resume" class="ulink">Hiring? See my résumé</a>
+    <p class="footer__time">Local time <span data-clock>--:--</span> PKT</p>
+    <a href="#top" class="ulink" data-to-top>Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: clamp(6rem, 12vw, 9rem);
+    padding-bottom: 2rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--f-display);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .footer__time span {
+    color: var(--ivory);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import { experience } from "../data/site";
+---
+
+<section class="section xp" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>Experience</p>
+      <h2 class="display" data-split>Since 2017, <em>shipping</em> to real users.</h2>
+    </div>
+
+    <ol class="xp__list" data-xp>
+      <span class="xp__rail" aria-hidden="true"><span class="xp__progress"></span></span>
+      {
+        experience.map((e) => (
+          <li class="xp__item" data-xp-item>
+            <span class="xp__dot" aria-hidden="true" />
+            <p class="xp__period">{e.period}</p>
+            <div class="xp__main">
+              <h3 class="xp__company display">{e.company}</h3>
+              <p class="xp__role">{e.role}</p>
+            </div>
+            <div class="xp__detail">
+              <p>{e.text}</p>
+              <span class="xp__place">{e.place}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .xp__list {
+    list-style: none;
+    position: relative;
+    padding-left: 2rem;
+  }
+  .xp__rail {
+    position: absolute;
+    left: 0.35rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--line);
+  }
+  .xp__progress {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--brass-soft), var(--brass));
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+  .xp__item {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: 2.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .xp__item:first-of-type {
+    padding-top: 0;
+  }
+  @media (min-width: 900px) {
+    .xp__item {
+      grid-template-columns: 11rem 1.1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+  }
+  .xp__dot {
+    position: absolute;
+    left: calc(-2rem + 0.35rem - 4.5px);
+    top: 2.65rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid var(--line-strong);
+    transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+  }
+  .xp__item:first-of-type .xp__dot {
+    top: 0.4rem;
+  }
+  :global(.xp__item.is-active) .xp__dot {
+    background: var(--brass);
+    border-color: var(--brass);
+    box-shadow: 0 0 0 5px rgba(212, 162, 76, 0.18);
+  }
+  .xp__period {
+    font-family: var(--f-mono);
+    font-size: 0.78rem;
+    color: var(--brass);
+    padding-top: 0.35rem;
+  }
+  .xp__company {
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    line-height: 1.05;
+  }
+  .xp__role {
+    margin-top: 0.4rem;
+    color: var(--ivory-dim);
+  }
+  .xp__detail p {
+    color: var(--ivory-dim);
+  }
+  .xp__place {
+    display: inline-block;
+    margin-top: 0.85rem;
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>

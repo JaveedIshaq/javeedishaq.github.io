@@ -1,0 +1,62 @@
+---
+import { marquee } from "../data/site";
+const items = [...marquee, ...marquee];
+---
+
+<div class="marquee" aria-label="What I build">
+  <div class="marquee__track" data-marquee>
+    {
+      [0, 1].map(() => (
+        <div class="marquee__group" aria-hidden="true">
+          {items.map((t, i) => (
+            <span class={`marquee__item ${i % 2 ? "is-italic" : ""}`}>
+              {t}
+              <svg viewBox="0 0 24 24" class="marquee__star">
+                <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+              </svg>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    border-block: 1px solid var(--line);
+    padding-block: clamp(1.1rem, 2.5vw, 1.75rem);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+  }
+  .marquee__group {
+    display: flex;
+    flex: none;
+  }
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding-right: clamp(1.25rem, 3vw, 2.5rem);
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 4.25rem);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    line-height: 1.1;
+  }
+  .marquee__item.is-italic {
+    font-style: italic;
+    color: var(--ivory-dim);
+  }
+  .marquee__star {
+    width: 0.45em;
+    height: 0.45em;
+    fill: var(--brass);
+  }
+</style>

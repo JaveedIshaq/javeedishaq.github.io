@@ -1,0 +1,120 @@
+---
+import { skillGroups, site } from "../data/site";
+---
+
+<section class="skills" id="skills" data-hscroll>
+  <div class="skills__pin">
+    <div class="wrap skills__head">
+      <p class="eyebrow">Toolkit</p>
+      <h2 class="display">The stack I <em>reach for.</em></h2>
+    </div>
+    <div class="skills__track" data-hscroll-track>
+      {
+        skillGroups.map((g, i) => (
+          <article class="skill-card">
+            <span class="skill-card__no">0{i + 1}</span>
+            <h3 class="display">{g.title}</h3>
+            <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
+          </article>
+        ))
+      }
+      <article class="skill-card skill-card--cta">
+        <p class="display">Need a Flutter engineer who also owns the <em>backend?</em></p>
+        <a href={`mailto:${site.email}`} class="btn btn--solid" data-magnetic>Let's talk <span class="arrow">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    position: relative;
+    background: var(--ivory);
+    color: var(--ink);
+    --line: rgba(13, 12, 11, 0.14);
+  }
+  .skills__pin {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    padding-block: clamp(5rem, 10vw, 7rem);
+    overflow: hidden;
+  }
+  .skills .eyebrow {
+    color: #6f675b;
+  }
+  .skills__head h2 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.6rem, 7vw, 6.5rem);
+  }
+  .skills__head h2 em {
+    color: #a9741c;
+  }
+  .skills__track {
+    display: flex;
+    gap: 1.25rem;
+    padding-inline: var(--pad);
+    width: max-content;
+  }
+  .skill-card {
+    flex: none;
+    width: min(80vw, 24rem);
+    min-height: 22rem;
+    padding: 2rem;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: #f6f1e7;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .skill-card__no {
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: #a9741c;
+  }
+  .skill-card h3 {
+    font-size: 2.4rem;
+  }
+  .skill-card ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: auto;
+  }
+  .skill-card li {
+    padding: 0.45rem 0.85rem;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    font-size: 0.88rem;
+    background: var(--ivory);
+  }
+  .skill-card--cta {
+    background: var(--ink);
+    color: var(--ivory);
+    justify-content: space-between;
+  }
+  .skill-card--cta p {
+    font-size: 2.1rem;
+    line-height: 1.05;
+  }
+  .skill-card--cta .btn {
+    align-self: flex-start;
+  }
+
+  /* Mobile / reduced motion: plain horizontal swipe */
+  @media (max-width: 899px) {
+    .skills__track {
+      width: auto;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .skill-card {
+      scroll-snap-align: center;
+    }
+  }
+</style>

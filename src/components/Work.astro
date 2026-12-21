@@ -1,0 +1,349 @@
+---
+import { featured, moreWork } from "../data/projects";
+const total = String(featured.length).padStart(2, "0");
+---
+
+<section class="section work" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>Selected work</p>
+      <h2 class="display" data-split>Apps people <em>actually use.</em></h2>
+    </div>
+  </div>
+
+  <div class="stack wrap">
+    {
+      featured.map((w, i) => (
+        <article class="card" style={`--tone:${w.tone}; --i:${i}`} data-card>
+          <div class="card__inner">
+            <div class="card__text">
+              <div class="card__meta">
+                <span class="card__index">
+                  {String(i + 1).padStart(2, "0")} / {total}
+                </span>
+                <span class="pill">
+                  <span class="live-dot" />
+                  {w.status}
+                </span>
+              </div>
+
+              <h3 class="card__name display">{w.name}</h3>
+              <p class="card__tagline">{w.tagline}</p>
+              <p class="card__summary">{w.summary}</p>
+
+              <p class="card__result">
+                <span>Result</span>
+                {w.result}
+              </p>
+
+              <ul class="card__stack">{w.stack.map((s) => <li>{s}</li>)}</ul>
+
+              <div class="card__links">
+                <a href={`/work/${w.slug}`} class="btn btn--solid" data-magnetic>
+                  Case study <span class="arrow">↗</span>
+                </a>
+                {w.links.slice(0, 2).map((l) => (
+                  <a href={l.href} target="_blank" rel="noopener" class="btn" data-magnetic>
+                    {l.label} <span class="arrow">↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <a class="card__visual" href={`/work/${w.slug}`} data-cursor="view" aria-label={`${w.name} case study`}>
+              <span class="card__orb" aria-hidden="true" />
+              {w.screens ? (
+                <span class="phone" data-parallax="-8">
+                  <img src={w.screens[0]} alt={w.alt} loading="lazy" width="720" height="1496" />
+                </span>
+              ) : (
+                <span class="card__logo" data-parallax="-8">
+                  <img src={w.icon} alt={w.alt} loading="lazy" />
+                </span>
+              )}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="wrap more">
+    <div class="more__head">
+      <p class="eyebrow" data-reveal>More work</p>
+      <p class="more__note" data-reveal>Client work and side projects since 2019 — each has its own page.</p>
+    </div>
+    <ul class="more__list">
+      {
+        moreWork.map((m) => (
+          <li data-reveal>
+            <a href={`/work/${m.slug}`} class="more__row" data-hover-img={m.icon}>
+              <span class="more__name display">{m.name}</span>
+              <span class="more__what">{m.listLine}</span>
+              <span class="more__year">{m.year} <span class="more__arrow">→</span></span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="more__float" aria-hidden="true"><img src="" alt="" /></div>
+  </div>
+</section>
+
+<style>
+  .stack {
+    display: grid;
+    gap: 4vh;
+  }
+  .card {
+    position: sticky;
+    top: calc(6.5rem + var(--i) * 1.25rem);
+    transform-origin: 50% 0%;
+  }
+  @media (max-width: 959px), (max-height: 700px) {
+    .card {
+      position: relative;
+      top: auto;
+    }
+  }
+  .card__inner {
+    position: relative;
+    display: grid;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    min-height: min(82vh, 760px);
+  }
+  @media (min-width: 960px) {
+    .card__inner {
+      grid-template-columns: 1.05fr 1fr;
+    }
+  }
+  .card__text {
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: auto;
+    padding-bottom: 2rem;
+  }
+  .card__index {
+    font-family: var(--f-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .card__name {
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+  }
+  .card__tagline {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.35rem;
+    color: var(--brass-soft);
+  }
+  .card__summary {
+    color: var(--ivory-dim);
+    max-width: 32rem;
+  }
+  .card__result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    border-block: 1px solid var(--line);
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  .card__result span {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--brass);
+    font-weight: 400;
+  }
+  .card__stack {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .card__stack li::before {
+    content: "+ ";
+    color: var(--brass);
+  }
+  .card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+
+  .card__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 26rem;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 70% 20%, color-mix(in srgb, var(--tone) 85%, #fff 8%), var(--tone) 40%, color-mix(in srgb, var(--tone) 40%, var(--ink)) 100%);
+  }
+  .card__orb {
+    position: absolute;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 0 4vw rgba(255, 255, 255, 0.03), 0 0 0 8vw rgba(255, 255, 255, 0.02);
+  }
+  .phone {
+    position: relative;
+    width: clamp(12rem, 20vw, 17rem);
+    aspect-ratio: 720 / 1496;
+    border-radius: 2.3rem;
+    padding: 0.55rem;
+    background: #0a0a0a;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    transition: rotate 0.8s var(--ease), scale 0.8s var(--ease);
+    rotate: -4deg;
+  }
+  .phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1.8rem;
+  }
+  .card__visual:hover .phone {
+    rotate: 0deg;
+    scale: 1.04;
+  }
+  .card__logo {
+    position: relative;
+    width: clamp(10rem, 18vw, 15rem);
+    aspect-ratio: 1;
+    border-radius: 22%;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6);
+    transition: rotate 0.8s var(--ease), scale 0.8s var(--ease);
+    rotate: 6deg;
+  }
+  .card__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card__visual:hover .card__logo {
+    rotate: 0deg;
+    scale: 1.05;
+  }
+
+  /* ---------- More work list ---------- */
+  .more {
+    margin-top: clamp(6rem, 12vw, 10rem);
+    position: relative;
+  }
+  .more__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .more__note {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .more__list {
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .more__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.6s var(--ease), color 0.6s var(--ease);
+  }
+  @media (min-width: 800px) {
+    .more__row {
+      grid-template-columns: 1.1fr 1.4fr auto;
+    }
+  }
+  .more__row:hover {
+    padding-inline: 1.25rem;
+  }
+  .more__name {
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+    line-height: 1.05;
+  }
+  .more__row:hover .more__name {
+    font-style: italic;
+    color: var(--brass-soft);
+  }
+  .more__what {
+    color: var(--ivory-dim);
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  @media (min-width: 800px) {
+    .more__what {
+      grid-column: auto;
+      order: 0;
+    }
+  }
+  .more__year {
+    font-family: var(--f-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .more__arrow {
+    display: inline-block;
+    margin-left: 0.5rem;
+    color: var(--brass);
+    transition: transform 0.6s var(--ease);
+  }
+  .more__row:hover .more__arrow {
+    transform: translateX(6px);
+  }
+  .more__float {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 13rem;
+    aspect-ratio: 1;
+    border-radius: 22px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 60;
+    background: var(--ivory);
+    opacity: 0;
+    scale: 0.6;
+    translate: -50% -50%;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  }
+  .more__float img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1.25rem;
+  }
+  @media (hover: none) {
+    .more__float {
+      display: none;
+    }
+  }
+</style>

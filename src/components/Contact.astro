@@ -1,0 +1,157 @@
+---
+import { site } from "../data/site";
+import Footer from "./Footer.astro";
+---
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Contact</p>
+
+    <h2 class="contact__title display" data-contact-title>
+      <span class="contact__line"><span>Let's build</span></span>
+      <span class="contact__line"><span><em>your next app.</em></span></span>
+    </h2>
+
+    <p class="contact__lead" data-reveal>
+      Tell me about your idea or the app that's giving you trouble. You'll get an honest answer on what it takes —
+      usually within a day.
+    </p>
+
+    <div class="contact__row">
+      <a href={site.calendly} target="_blank" rel="noopener" class="contact__cta" data-magnetic="0.5" data-cursor="link">
+        <span class="contact__cta-text">Book a<br />free call</span>
+      </a>
+
+      <div class="contact__details">
+        <div class="contact__block">
+          <p class="eyebrow">Email</p>
+          <div class="contact__email">
+            <a href={`mailto:${site.email}`} class="ulink">{site.email}</a>
+            <button class="contact__copy" data-copy={site.email} aria-label="Copy email address">Copy</button>
+          </div>
+        </div>
+        <div class="contact__block">
+          <p class="eyebrow">WhatsApp</p>
+          <a href={`https://wa.me/${site.whatsapp.number}`} target="_blank" rel="noopener" class="ulink">{site.whatsapp.display}</a>
+        </div>
+        <div class="contact__block">
+          <p class="eyebrow">Book a call</p>
+          <a href={site.calendly} target="_blank" rel="noopener" class="ulink">calendly.com/javeedishaq</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Footer />
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    padding-top: clamp(6rem, 14vw, 12rem);
+    overflow: hidden;
+  }
+  .contact__title {
+    margin-top: 2rem;
+    font-size: clamp(3.6rem, 13vw, 13rem);
+    display: grid;
+  }
+  .contact__line {
+    display: block;
+    overflow-x: visible;
+    overflow-y: clip;
+    padding: 0 0.08em 0.1em;
+  }
+  .contact__line span {
+    display: inline-block;
+  }
+  .contact__line:nth-child(2) {
+    text-align: right;
+  }
+
+  .contact__lead {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    max-width: 36rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--ivory-dim);
+  }
+  .contact__row {
+    margin-top: clamp(3rem, 7vw, 6rem);
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .contact__row {
+      grid-template-columns: auto 1fr;
+      gap: 6rem;
+    }
+  }
+  .contact__cta {
+    position: relative;
+    width: clamp(10rem, 18vw, 14rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--brass);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-family: var(--f-display);
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    line-height: 1.05;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .contact__cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ivory);
+    border-radius: 50%;
+    scale: 0;
+    transition: scale 0.7s var(--ease);
+    z-index: -1;
+  }
+  .contact__cta:hover::before {
+    scale: 1;
+  }
+  .contact__details {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 700px) {
+    .contact__details {
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+    }
+  }
+  .contact__block {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 1.15rem;
+  }
+  .contact__email {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .contact__copy {
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    color: var(--ivory-dim);
+    transition: background 0.3s, color 0.3s;
+  }
+  .contact__copy:hover {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+
+</style>

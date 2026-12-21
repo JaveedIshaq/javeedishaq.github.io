@@ -1,0 +1,212 @@
+---
+import { site } from "../data/site";
+const badge = "iPhone · Android · AI · ";
+---
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__top">
+      <p class="eyebrow" data-hero-fade>{site.tagline} — working worldwide</p>
+      <p class="hero__avail" data-hero-fade><span class="live-dot"></span>{site.availability}</p>
+    </div>
+
+    <h1 class="hero__title display" aria-label={site.name}>
+      <span class="hero__line"><span class="hero__word" data-hero-chars>Javeed</span></span>
+      <span class="hero__line hero__line--2">
+        <span class="hero__portrait" aria-hidden="true">
+          <img src="/img/portrait.png" alt="" width="864" height="864" fetchpriority="high" />
+        </span>
+        <em class="hero__word" data-hero-chars>Ishaq</em>
+      </span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__intro" data-hero-fade>
+        I turn app ideas into <strong>polished iPhone &amp; Android apps</strong> — and build everything behind them:
+        logins, payments, bookings and AI. One senior engineer, from first call to App Store launch.
+      </p>
+
+      <div class="hero__ctas" data-hero-fade>
+        <a href={site.calendly} class="btn btn--solid" data-magnetic target="_blank" rel="noopener">Book a free call <span class="arrow">↗</span></a>
+        <a href="#work" class="btn" data-magnetic>See apps I've shipped <span class="arrow">↓</span></a>
+      </div>
+
+      <a href="#services" class="hero__badge" aria-label="Scroll to services" data-hero-fade data-magnetic>
+        <svg viewBox="0 0 200 200" class="hero__badge-ring" aria-hidden="true">
+          <defs><path id="circlePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs>
+          <text><textPath href="#circlePath">{badge + badge}</textPath></text>
+        </svg>
+        <span class="hero__badge-arrow">↓</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: 7.5rem;
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+    overflow: hidden;
+  }
+  .hero__glow {
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    left: 50%;
+    top: 40%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0) 62%);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+  .hero__inner {
+    position: relative;
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  .hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .hero__avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ivory-dim);
+  }
+
+  .hero__title {
+    font-size: clamp(4.4rem, min(19vw, 27svh), 19rem);
+    line-height: 0.86;
+    display: grid;
+  }
+  .hero__line {
+    display: flex;
+    align-items: center;
+    /* clip only vertically (for the rise-in animation) so italic overhangs stay visible */
+    overflow-x: visible;
+    overflow-y: clip;
+    padding-bottom: 0.1em;
+  }
+  .hero__line--2 {
+    justify-content: flex-end;
+    gap: 0.12em;
+  }
+  .hero__word {
+    display: inline-block;
+  }
+  em.hero__word {
+    padding-right: 0.08em; /* room for the italic "q" so it is not cut at the edge */
+  }
+  .hero__portrait {
+    display: inline-block;
+    width: 1.05em;
+    height: 0.8em;
+    border-radius: 999px;
+    overflow: hidden;
+    flex: none;
+    translate: 0 0.04em;
+    clip-path: inset(0 50% 0 50% round 999px);
+  }
+  .hero__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .hero__bottom {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .hero__intro {
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    color: var(--ivory-dim);
+    line-height: 1.55;
+  }
+  .hero__intro strong {
+    color: var(--ivory);
+    font-weight: 500;
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero__badge {
+    position: relative;
+    width: 8.5rem;
+    height: 8.5rem;
+    display: none;
+    place-items: center;
+    justify-self: end;
+  }
+  .hero__badge-ring {
+    position: absolute;
+    inset: 0;
+    animation: spin 18s linear infinite;
+  }
+  .hero__badge-ring text {
+    font-family: var(--f-mono);
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    fill: var(--ivory-dim);
+  }
+  .hero__badge-arrow {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--brass);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (max-width: 899px) {
+    .hero {
+      align-items: center;
+    }
+    .hero__title {
+      font-size: 22vw;
+    }
+    .hero__portrait {
+      width: 0.95em;
+    }
+  }
+  @media (min-width: 900px) {
+    .hero__bottom {
+      grid-template-columns: 1.3fr 1fr auto;
+    }
+    .hero__badge {
+      display: grid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__badge-ring {
+      animation: none;
+    }
+    .hero__portrait {
+      clip-path: none;
+    }
+  }
+</style>
