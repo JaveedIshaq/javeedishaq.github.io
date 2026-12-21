@@ -4,7 +4,7 @@ description: "How HuntKit retrieves the right evidence from a resume for every j
 date: "2026-11-10"
 tags: ["ai", "rag", "nestjs", "postgresql"]
 topic: "AI"
-featured: true
+featured: false
 draft: false
 cover: "/img/work/huntkit.png"
 ---
