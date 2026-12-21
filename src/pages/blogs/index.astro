@@ -1,0 +1,257 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Footer from "../../components/Footer.astro";
+import { getAllCards, formatDate, TOPICS } from "../../lib/blog";
+import { site } from "../../data/site";
+
+const cards = await getAllCards();
+const featured = cards.find((c) => c.featured && !c.external);
+const rest = cards.filter((c) => c !== featured);
+const topics = TOPICS.filter((t) => cards.some((c) => c.topic === t));
+---
+
+<Base
+  title={`Writing — ${site.name}`}
+  description="Notes from shipping Flutter apps, AI features and the backends behind them."
+>
+  <PageHeader eyebrow="Writing" lead="Notes from shipping Flutter apps, AI features and the backends behind them — what worked, what broke, and why.">
+    Notes from <em>the build.</em>
+  </PageHeader>
+
+  {
+    featured && (
+      <section class="wrap">
+        <a href={featured.href} class="feat" data-reveal data-cursor="view">
+          {featured.cover && (
+            <span class="feat__media">
+              <img src={featured.cover} alt="" loading="eager" />
+            </span>
+          )}
+          <span class="feat__body">
+            <span class="meta">
+              <span class="meta__topic">{featured.topic}</span>
+              <span>Featured</span>
+            </span>
+            <span class="feat__title display">{featured.title}</span>
+            <span class="feat__desc">{featured.description}</span>
+            <span class="meta">
+              <span>{formatDate(featured.date)}</span>
+              <span>{featured.minutes} min read</span>
+            </span>
+          </span>
+        </a>
+      </section>
+    )
+  }
+
+  <section class="wrap list-wrap">
+    <div class="chips" role="toolbar" aria-label="Filter by topic" data-reveal>
+      <button class="chip is-on" data-topic="all">All</button>
+      {topics.map((t) => <button class="chip" data-topic={t}>{t}</button>)}
+    </div>
+
+    <ol class="posts">
+      {
+        rest.map((p) => (
+          <li class="post" data-topic={p.topic} data-reveal>
+            <a href={p.href} class="post__link" target={p.external ? "_blank" : undefined} rel={p.external ? "noopener" : undefined}>
+              <span class="post__body">
+                <span class="post__by">
+                  <img src="/img/portrait.png" alt="" width="20" height="20" loading="lazy" />
+                  {site.name} <span class="post__in">in {p.topic}</span>
+                </span>
+                <span class="post__title display">{p.title}</span>
+                <span class="post__desc">{p.description}</span>
+                <span class="meta">
+                  <span>{formatDate(p.date)}</span>
+                  <span>{p.minutes} min read</span>
+                  {p.external && <span class="meta__ext">on dev.to ↗</span>}
+                </span>
+              </span>
+              {p.cover && (
+                <span class="post__thumb">
+                  <img src={p.cover} alt="" loading="lazy" />
+                </span>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <Footer />
+</Base>
+
+<script>
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>(".chip"));
+  const posts = Array.from(document.querySelectorAll<HTMLElement>(".post"));
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => {
+      chips.forEach((c) => c.classList.toggle("is-on", c === chip));
+      const t = chip.dataset.topic;
+      posts.forEach((p) => (p.hidden = t !== "all" && p.dataset.topic !== t));
+    }),
+  );
+</script>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta__topic {
+    color: var(--brass);
+  }
+  .meta__ext {
+    color: var(--brass-soft);
+  }
+
+  /* Featured */
+  .feat {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--ink-2);
+    transition: border-color 0.5s var(--ease);
+  }
+  .feat:hover {
+    border-color: var(--line-strong);
+  }
+  @media (min-width: 900px) {
+    .feat {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+    }
+  }
+  .feat__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--ink-3);
+  }
+  .feat__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    transition: scale 1.2s var(--ease);
+  }
+  .feat:hover .feat__media img {
+    scale: 1.04;
+  }
+  .feat__body {
+    display: grid;
+    gap: 1.1rem;
+    padding: 0.5rem clamp(0.25rem, 2vw, 1.5rem) 1rem 0;
+  }
+  .feat__title {
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    line-height: 1.02;
+  }
+  .feat__desc {
+    color: var(--ivory-dim);
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+
+  /* List */
+  .list-wrap {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    max-width: 960px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .chip {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    font-size: 0.88rem;
+    color: var(--ivory-dim);
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .chip:hover {
+    color: var(--ivory);
+  }
+  .chip.is-on {
+    background: var(--ivory);
+    border-color: var(--ivory);
+    color: var(--ink);
+  }
+  .posts {
+    list-style: none;
+  }
+  .post {
+    border-bottom: 1px solid var(--line);
+  }
+  .post__link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(1rem, 3vw, 3rem);
+    align-items: center;
+    padding: 2rem 0;
+  }
+  .post__body {
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  .post__by {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .post__by img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .post__in {
+    color: var(--muted);
+  }
+  .post__title {
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    transition: color 0.4s var(--ease);
+  }
+  .post__link:hover .post__title {
+    color: var(--brass-soft);
+  }
+  .post__desc {
+    color: var(--ivory-dim);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .post__thumb {
+    width: clamp(88px, 16vw, 168px);
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ink-3);
+  }
+  .post__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

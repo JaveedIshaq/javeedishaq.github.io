@@ -15,8 +15,8 @@ const navLinks = [
   { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
   { label: "Process", href: "/#process" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Blog", href: "/blogs" },
+  { label: "Contact", href: "/contact" },
   { label: "Résumé", href: "/resume" },
 ];
 
@@ -53,6 +53,21 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@javeedishaq" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {
+      import.meta.env.PROD && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} />
+          <script is:inline define:vars={{ gaId: site.gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", gaId);
+          </script>
+        </>
+      )
+    }
     <script is:inline>
       (function () {
         var d = document.documentElement;

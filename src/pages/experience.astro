@@ -1,0 +1,198 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import { experiences, education } from "../data/experience";
+import { site } from "../data/site";
+
+const fmt = (d: Date | "Present") =>
+  d === "Present" ? "Now" : d.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+---
+
+<Base
+  title={`Experience — ${site.name}`}
+  description="Six years of Flutter in production. Remote since 2020 with teams in South Africa, South Korea, the UK and Pakistan."
+>
+  <PageHeader eyebrow="Experience" lead="Six years of Flutter in production. Remote since 2020 with teams on three continents.">
+    Where I've <em>shipped.</em>
+  </PageHeader>
+
+  <section class="wrap xl">
+    {
+      experiences.map((e) => (
+        <article class="job" id={e.id} data-reveal>
+          <div class="job__side">
+            <p class="job__period">
+              {fmt(e.startDate)} — {fmt(e.endDate)}
+            </p>
+            <p class="job__place">{e.location}</p>
+          </div>
+          <div class="job__main">
+            <h2 class="job__company display">
+              {e.companyUrl ? (
+                <a href={e.companyUrl} target="_blank" rel="noopener">
+                  {e.company} <span class="job__arrow">↗</span>
+                </a>
+              ) : (
+                e.company
+              )}
+            </h2>
+            <p class="job__role">{e.position}</p>
+            <ul class="job__list">
+              {e.description.map((d) => <li>{d}</li>)}
+            </ul>
+            {e.achievements.length > 0 && (
+              <div class="job__wins">
+                <p class="eyebrow">Highlights</p>
+                <ul class="job__list">
+                  {e.achievements.map((a) => <li>{a}</li>)}
+                </ul>
+              </div>
+            )}
+            <ul class="job__skills">
+              {e.skills.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="wrap edu">
+    <p class="eyebrow" data-reveal>Education</p>
+    <ul>
+      {
+        education.map((ed) => (
+          <li data-reveal>
+            <span class="edu__school display">{ed.school}</span>
+            <span class="edu__detail">{ed.detail}</span>
+            <span class="edu__years">{ed.years}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="edu__ctas" data-reveal>
+      <a href="/resume" class="btn btn--solid" data-magnetic>Full résumé <span class="arrow">→</span></a>
+      <a href={site.resume} target="_blank" rel="noopener" class="btn" data-magnetic>Download PDF <span class="arrow">↓</span></a>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+  .xl {
+    border-top: 1px solid var(--line);
+  }
+  .job {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 6rem;
+  }
+  @media (min-width: 900px) {
+    .job {
+      grid-template-columns: 16rem 1fr;
+      gap: 3rem;
+    }
+  }
+  .job__period {
+    font-family: var(--f-mono);
+    font-size: 0.8rem;
+    color: var(--brass);
+  }
+  .job__place {
+    margin-top: 0.4rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .job__company {
+    font-size: clamp(2rem, 4.5vw, 3.6rem);
+    line-height: 1;
+  }
+  .job__company a:hover {
+    color: var(--brass-soft);
+  }
+  .job__arrow {
+    font-size: 0.45em;
+    vertical-align: super;
+    color: var(--brass);
+  }
+  .job__role {
+    margin-top: 0.6rem;
+    color: var(--ivory-dim);
+  }
+  .job__list {
+    margin-top: 1.5rem;
+    max-width: 46rem;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.7rem;
+    color: var(--ivory-dim);
+  }
+  .job__list li::marker {
+    color: var(--brass);
+  }
+  .job__wins {
+    margin-top: 2rem;
+  }
+  .job__wins .job__list {
+    margin-top: 1rem;
+  }
+  .job__skills {
+    list-style: none;
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .job__skills li {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    color: var(--ivory-dim);
+  }
+
+  .edu {
+    margin-top: clamp(4rem, 8vw, 6rem);
+  }
+  .edu ul {
+    list-style: none;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .edu li {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 900px) {
+    .edu li {
+      grid-template-columns: 1fr 1fr auto;
+      align-items: baseline;
+    }
+  }
+  .edu__school {
+    font-size: 1.6rem;
+  }
+  .edu__detail {
+    color: var(--ivory-dim);
+  }
+  .edu__years {
+    font-family: var(--f-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .edu__ctas {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

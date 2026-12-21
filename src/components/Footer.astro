@@ -4,6 +4,13 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="footer wrap">
+  <nav class="footer__pages" aria-label="More pages">
+    <a href="/blogs" class="ulink">Writing</a>
+    <a href="/experience" class="ulink">Experience</a>
+    <a href="/contributions" class="ulink">Open source</a>
+    <a href="/resume" class="ulink">Résumé</a>
+    <a href="/contact" class="ulink">Contact</a>
+  </nav>
   <div class="footer__socials">
     {socials.map((s) => <a href={s.href} target="_blank" rel="noopener" class="ulink">{s.label}</a>)}
   </div>
@@ -21,6 +28,13 @@ const year = new Date().getFullYear();
     padding-bottom: 2rem;
     display: grid;
     gap: 2.5rem;
+  }
+  .footer__pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    font-size: 0.95rem;
+    color: var(--ivory-dim);
   }
   .footer__socials {
     display: flex;

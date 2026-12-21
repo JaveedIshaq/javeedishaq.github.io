@@ -1,0 +1,119 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import { contributions } from "../data/contributions";
+import { site, socials } from "../data/site";
+
+const github = socials.find((s) => s.label === "GitHub")!.href;
+const merged = contributions.filter((c) => c.repoOwner !== "JaveedIshaq");
+const mine = contributions.filter((c) => c.repoOwner === "JaveedIshaq");
+const groups = [
+  { title: "Merged into other projects", items: merged },
+  { title: "Projects I've open-sourced", items: mine },
+];
+---
+
+<Base
+  title={`Open source — ${site.name}`}
+  description="Javeed Ishaq's open-source contributions on GitHub — merged pull requests and personal open-source projects."
+>
+  <PageHeader eyebrow="Open source" lead="Merged pull requests to other projects, and code I've published for others to learn from and reuse.">
+    Code in <em>the open.</em>
+    <a slot="after" href={github} target="_blank" rel="noopener" class="btn gh" data-hero-fade data-magnetic>GitHub profile <span class="arrow">↗</span></a>
+  </PageHeader>
+
+  {
+    groups.map((g) => (
+      <section class="wrap grp">
+        <p class="eyebrow" data-reveal>{g.title}</p>
+        <div class="cards">
+          {g.items.map((c, i) => (
+            <a href={c.link} target="_blank" rel="noopener" class="repo" data-reveal>
+              <span class="repo__top">
+                <span class="repo__no">{String(i + 1).padStart(2, "0")}</span>
+                <span class="repo__arrow" aria-hidden="true">↗</span>
+              </span>
+              <span class="repo__owner">{c.repoOwner} /</span>
+              <span class="repo__name display">{c.repo}</span>
+              <span class="repo__desc">{c.description}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <Footer />
+</Base>
+
+<style>
+  .gh {
+    justify-self: start;
+  }
+  .grp + .grp {
+    margin-top: clamp(4rem, 8vw, 6rem);
+  }
+  .cards {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+  }
+  @media (min-width: 700px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .repo {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.75rem;
+    background: var(--ink);
+    transition: background 0.5s var(--ease);
+  }
+  .repo:hover {
+    background: var(--ink-3);
+  }
+  .repo__top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .repo__no {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    color: var(--brass);
+  }
+  .repo__arrow {
+    color: var(--brass);
+    transition: transform 0.4s var(--ease);
+  }
+  .repo:hover .repo__arrow {
+    transform: translate(3px, -3px);
+  }
+  .repo__owner {
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .repo__name {
+    font-size: 1.45rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .repo__desc {
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+    color: var(--ivory-dim);
+  }
+</style>

@@ -1,0 +1,261 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import { site, socials } from "../data/site";
+
+const greeting = "Hi Javeed, I found you via javeedishaq.com.";
+const channels = [
+  { label: "WhatsApp", value: site.whatsapp.display, href: `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(greeting)}` },
+  { label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { label: "Book a call", value: "Free intro call on Calendly", href: site.calendly },
+  { label: "LinkedIn", value: "linkedin.com/in/javeed-ishaq", href: socials.find((s) => s.label === "LinkedIn")!.href },
+];
+---
+
+<Base title={`Contact — ${site.name}`} description="Need an app built, rescued or extended? Send a message — I reply within a day.">
+  <PageHeader
+    eyebrow="Contact"
+    lead="Need an app built, rescued or extended — or hiring a senior Flutter engineer? Send a few lines. I reply within a day (GMT+5)."
+  >
+    Let's talk about <em style="white-space: nowrap">your app.</em>
+  </PageHeader>
+
+  <section class="wrap ct">
+    <form class="form" novalidate data-reveal data-form>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" aria-hidden="true" />
+
+      <label class="field">
+        <span>Name</span>
+        <input name="name" autocomplete="name" placeholder="Your name" required minlength="2" />
+        <small class="field__err" data-err="name">Please enter your name.</small>
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+        <small class="field__err" data-err="email">Please enter a valid email.</small>
+      </label>
+      <label class="field">
+        <span>Message</span>
+        <textarea name="message" rows="6" placeholder="Your idea, the app you need help with, or a role — a few lines is plenty." required minlength="10"></textarea>
+        <small class="field__err" data-err="message">Please write a little more (at least 10 characters).</small>
+      </label>
+
+      <div class="form__actions">
+        <button type="button" class="btn btn--solid" data-whatsapp>Send via WhatsApp <span class="arrow">↗</span></button>
+        <button type="submit" class="btn" data-email>Send by email <span class="arrow">→</span></button>
+      </div>
+      <p class="form__status" role="status" aria-live="polite" data-status></p>
+    </form>
+
+    <aside class="channels" aria-label="Other ways to reach me">
+      {
+        channels.map((c) => (
+          <a href={c.href} class="channel" data-reveal target={c.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener">
+            <span class="channel__label">{c.label}</span>
+            <span class="channel__value">{c.value}</span>
+            <span class="channel__arrow" aria-hidden="true">↗</span>
+          </a>
+        ))
+      }
+      <p class="channels__note">WhatsApp is the business line of {site.company.name}, my Flutter + AI app studio.</p>
+    </aside>
+  </section>
+
+  <Footer />
+</Base>
+
+<script>
+  import { site } from "../data/site";
+
+  const form = document.querySelector<HTMLFormElement>("[data-form]")!;
+  const status = form.querySelector<HTMLElement>("[data-status]")!;
+  const emailBtn = form.querySelector<HTMLButtonElement>("[data-email]")!;
+
+  function read() {
+    const d = new FormData(form);
+    return {
+      name: String(d.get("name") ?? "").trim(),
+      email: String(d.get("email") ?? "").trim(),
+      message: String(d.get("message") ?? "").trim(),
+    };
+  }
+  function valid() {
+    const v = read();
+    const errs = {
+      name: v.name.length < 2,
+      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email),
+      message: v.message.length < 10,
+    };
+    (Object.keys(errs) as (keyof typeof errs)[]).forEach((k) =>
+      form.querySelector(`[data-err="${k}"]`)!.classList.toggle("is-on", errs[k]),
+    );
+    return Object.values(errs).some(Boolean) ? null : v;
+  }
+  function say(text: string, kind: "ok" | "error" | "" = "") {
+    status.textContent = text;
+    status.dataset.kind = kind;
+  }
+
+  // WhatsApp: open synchronously inside the click so popup blockers allow it
+  form.querySelector("[data-whatsapp]")!.addEventListener("click", () => {
+    (document.activeElement as HTMLElement | null)?.blur();
+    const v = valid();
+    if (!v) return;
+    const text = `Hi Javeed, I'm ${v.name} — found you via javeedishaq.com.\n\n${v.message}\n\nEmail: ${v.email}`;
+    window.open(`https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    say("WhatsApp opened with your message — just tap Send there.", "ok");
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    (document.activeElement as HTMLElement | null)?.blur();
+    const v = valid();
+    if (!v) return;
+    emailBtn.disabled = true;
+    say("Sending…");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: site.web3formsKey,
+          subject: `Portfolio contact from ${v.name}`,
+          from_name: "javeedishaq.com",
+          replyto: v.email,
+          ...v,
+          botcheck: form.querySelector<HTMLInputElement>(".hp")!.checked,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.message || `HTTP ${res.status}`);
+      form.reset();
+      say("Thanks! Your message is in my inbox — I usually reply within a day.", "ok");
+    } catch {
+      say(`Sorry, that didn't go through. Please email ${site.email} or use WhatsApp.`, "error");
+    } finally {
+      emailBtn.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .ct {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+  @media (min-width: 960px) {
+    .ct {
+      grid-template-columns: 1.5fr 1fr;
+      align-items: start;
+    }
+  }
+  .form {
+    display: grid;
+    gap: 1.4rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--ink-2);
+  }
+  .hp {
+    display: none;
+  }
+  .field {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--ink);
+    color: var(--ivory);
+    font: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.3s;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--muted);
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--brass);
+  }
+  .field__err {
+    display: none;
+    color: #e88b7a;
+  }
+  .field__err.is-on {
+    display: block;
+  }
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+  }
+  .form__actions button:disabled {
+    opacity: 0.6;
+  }
+  .form__status {
+    min-height: 1.5em;
+    font-size: 0.95rem;
+    color: var(--ivory-dim);
+  }
+  .form__status[data-kind="ok"] {
+    color: #7bd389;
+  }
+  .form__status[data-kind="error"] {
+    color: #e88b7a;
+  }
+
+  .channels {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .channel {
+    position: relative;
+    display: grid;
+    gap: 0.2rem;
+    padding: 1.3rem 3.5rem 1.3rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .channel:hover {
+    border-color: var(--line-strong);
+    background: var(--ink-2);
+  }
+  .channel__label {
+    font-weight: 500;
+  }
+  .channel__value {
+    font-size: 0.9rem;
+    color: var(--ivory-dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .channel__arrow {
+    position: absolute;
+    right: 1.4rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--brass);
+    transition: transform 0.4s var(--ease);
+  }
+  .channel:hover .channel__arrow {
+    transform: translate(3px, -3px);
+  }
+  .channels__note {
+    padding: 0.5rem 0.25rem 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>

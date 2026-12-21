@@ -1,0 +1,33 @@
+---
+interface Props {
+  eyebrow: string;
+  lead?: string;
+}
+const { eyebrow, lead } = Astro.props;
+---
+
+<header class="pgh wrap">
+  <p class="eyebrow" data-hero-fade>{eyebrow}</p>
+  <h1 class="pgh__title display" data-split><slot /></h1>
+  {lead && <p class="pgh__lead" data-hero-fade>{lead}</p>}
+  <slot name="after" />
+</header>
+
+<style>
+  .pgh {
+    padding-top: clamp(8rem, 14vw, 11rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+  .pgh__title {
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    max-width: 14ch;
+  }
+  .pgh__lead {
+    max-width: 38rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--ivory-dim);
+  }
+</style>

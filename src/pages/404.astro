@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base title={`Page not found — ${site.name}`} description="This page doesn't exist.">
+  <script is:inline>
+    // Old links like /contact.html → /contact/ (GitHub Pages serves the new folder pages)
+    (function () {
+      var p = location.pathname;
+      if (/\.html$/.test(p) && p !== "/404.html") {
+        location.replace(p.replace(/(index)?\.html$/, "") + location.search + location.hash);
+      }
+    })();
+  </script>
+
+  <section class="nf wrap">
+    <p class="eyebrow" data-hero-fade>Error 404</p>
+    <h1 class="nf__title display">
+      <span class="nf__line"><span data-hero-chars>Lost</span></span>
+      <span class="nf__line"><em data-hero-chars>the thread.</em></span>
+    </h1>
+    <p class="nf__lead" data-hero-fade>
+      This page moved or never existed. The site was rebuilt recently — what you were looking for is probably one of these:
+    </p>
+    <nav class="nf__links" data-hero-fade aria-label="Popular pages">
+      <a href="/" class="btn btn--solid" data-magnetic>Home <span class="arrow">→</span></a>
+      <a href="/#work" class="btn" data-magnetic>Work</a>
+      <a href="/blogs" class="btn" data-magnetic>Writing</a>
+      <a href="/experience" class="btn" data-magnetic>Experience</a>
+      <a href="/contact" class="btn" data-magnetic>Contact</a>
+    </nav>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding-block: 8rem 4rem;
+  }
+  .nf__title {
+    font-size: clamp(4rem, 15vw, 14rem);
+    display: grid;
+  }
+  .nf__line {
+    display: block;
+    overflow-x: visible;
+    overflow-y: clip;
+    padding: 0 0.08em 0.1em 0;
+  }
+  .nf__line > * {
+    display: inline-block;
+  }
+  .nf__lead {
+    max-width: 36rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    color: var(--ivory-dim);
+  }
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+</style>

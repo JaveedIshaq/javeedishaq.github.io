@@ -20,6 +20,17 @@ npm run preview
 
 Respects `prefers-reduced-motion`: animations, smooth scroll and the preloader are skipped.
 
+## Pages
+
+- `/` client-first homepage · `/resume` for recruiters · `/work/<slug>` case studies
+- `/blogs` writing (Markdown posts + dev.to articles) · `/experience` · `/contributions` · `/contact`
+- Old Next.js URLs redirect via `redirects` in `astro.config.mjs`; `src/pages/404.astro` catches the rest.
+
+## Blog
+
+Write posts as Markdown in `src/content/blog/` — see `src/content/blog/_README.md` for the frontmatter.
+dev.to articles are pulled in at build time.
+
 ## Deploy
 
 ```bash

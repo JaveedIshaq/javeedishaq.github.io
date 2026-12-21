@@ -16,6 +16,11 @@ export const site = {
   /** Shown on the résumé page, for recruiters. */
   jobAvailability: "Open to remote senior Flutter roles & contracts",
   calendly: "https://calendly.com/javeedishaq",
+  /** Google Analytics 4 measurement ID (public by design). */
+  gaId: "G-2CNXJ2M4N0",
+  /** Web3Forms access key for the contact form (public by design). */
+  web3formsKey: "0eca55c4-a5aa-4954-9d75-25e07258a784",
+  devtoUser: "javeedishaq",
   location: "Sahiwal, Pakistan",
   timezone: "Asia/Karachi",
   whatsapp: { number: "923101556061", display: "+92 310 1556061" },

@@ -1,0 +1,533 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Footer from "../../components/Footer.astro";
+import { getLocalPosts, toCard, formatDate } from "../../lib/blog";
+import { site, socials } from "../../data/site";
+
+export const getStaticPaths = (async () => {
+  const posts = await getLocalPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, more: [...posts.slice(i + 1), ...posts.slice(0, i)].slice(0, 2) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, more } = Astro.props;
+const card = toCard(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const url = new URL(`/blogs/${post.id}`, site.url).href;
+const share = {
+  x: `https://x.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(url)}`,
+  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+};
+const linkedin = socials.find((s) => s.label === "LinkedIn")!.href;
+---
+
+<Base title={`${post.data.title} — ${site.name}`} description={post.data.description} image={post.data.cover}>
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+  <article class="art">
+    <header class="art__head col">
+      <div class="art__top" data-hero-fade>
+        <a href="/blogs" class="ulink">← All writing</a>
+        <span class="art__topic">{card.topic}</span>
+      </div>
+      <h1 class="art__title display" data-split>{post.data.title}</h1>
+      <p class="art__sub" data-hero-fade>{post.data.description}</p>
+
+      <div class="byline" data-hero-fade>
+        <img src="/img/portrait.png" alt="" width="48" height="48" />
+        <div class="byline__text">
+          <a href="/" class="byline__name">{site.name}</a>
+          <span class="byline__meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {card.minutes} min read
+          </span>
+        </div>
+        <div class="share">
+          <a href={share.x} target="_blank" rel="noopener" aria-label="Share on X">X</a>
+          <a href={share.linkedin} target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+          <button data-copy={url} aria-label="Copy link">Copy</button>
+        </div>
+      </div>
+    </header>
+
+    {
+      post.data.cover && (
+        <figure class="art__cover" data-reveal>
+          <img src={post.data.cover} alt="" />
+        </figure>
+      )
+    }
+
+    <div class="art__grid">
+      {
+        toc.length > 2 && (
+          <nav class="toc" aria-label="On this page">
+            <p class="toc__label">On this page</p>
+            <ol>
+              {toc.map((h) => (
+                <li class={`toc__item toc__item--${h.depth}`}>
+                  <a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="prose col">
+        <Content />
+      </div>
+    </div>
+
+    <footer class="art__foot col">
+      {
+        post.data.tags.length > 0 && (
+          <ul class="tags">
+            {post.data.tags.map((t) => <li>{t}</li>)}
+          </ul>
+        )
+      }
+
+      <div class="author" data-reveal>
+        <img src="/img/portrait.png" alt="" width="72" height="72" loading="lazy" />
+        <div>
+          <p class="author__label">Written by</p>
+          <p class="author__name display">{site.name}</p>
+          <p class="author__bio">
+            I build iPhone &amp; Android apps for startups and businesses — and everything behind them. Have an app in mind?
+          </p>
+          <div class="author__ctas">
+            <a href={site.calendly} target="_blank" rel="noopener" class="btn btn--solid" data-magnetic>Book a free call <span class="arrow">↗</span></a>
+            <a href={linkedin} target="_blank" rel="noopener" class="btn" data-magnetic>Follow on LinkedIn <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="more col">
+        <p class="eyebrow">Keep reading</p>
+        <ul>
+          {more.map((m) => (
+            <li data-reveal>
+              <a href={`/blogs/${m.id}`} class="more__row">
+                <span class="more__title display">{m.data.title}</span>
+                <span class="more__desc">{m.data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="/blogs" class="btn" data-magnetic>All writing <span class="arrow">→</span></a>
+      </section>
+    )
+  }
+
+  <Footer />
+</Base>
+
+<script>
+  // Reading progress
+  const bar = document.querySelector<HTMLElement>("[data-progress]");
+  const article = document.querySelector<HTMLElement>(".prose");
+  const onScroll = () => {
+    if (!bar || !article) return;
+    const r = article.getBoundingClientRect();
+    const total = r.height - window.innerHeight * 0.6;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
+    bar.style.transform = `scaleX(${p})`;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Highlight the section being read in the table of contents
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc]"));
+  if (links.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((l) => l.classList.toggle("is-on", l.dataset.toc === e.target.id));
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px" },
+    );
+    links.forEach((l) => {
+      const h = document.getElementById(l.dataset.toc!);
+      if (h) io.observe(h);
+    });
+  }
+</script>
+
+<style>
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 130;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--brass);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  .col {
+    width: min(100% - 2 * var(--pad), 700px);
+    margin-inline: auto;
+  }
+
+  .art__head {
+    padding-top: clamp(8rem, 13vw, 10rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .art__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--ivory-dim);
+  }
+  .art__topic {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .art__title {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .art__sub {
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.45;
+    color: var(--ivory-dim);
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--line);
+  }
+  .byline img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .byline__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .byline__name {
+    font-weight: 500;
+  }
+  .byline__meta {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .share {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .share a,
+  .share button {
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding-inline: 0.6rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    font-size: 0.8rem;
+    color: var(--ivory-dim);
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .share a:hover,
+  .share button:hover {
+    color: var(--ivory);
+    border-color: var(--ivory-dim);
+  }
+
+  .art__cover {
+    width: min(100% - 2 * var(--pad), 1040px);
+    margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .art__cover img {
+    width: 100%;
+  }
+
+  .art__grid {
+    position: relative;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .toc {
+    display: none;
+  }
+  @media (min-width: 1280px) {
+    .toc {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: max(var(--pad), calc(50% - 350px - 300px));
+      width: 230px;
+    }
+    .toc > * {
+      position: sticky;
+    }
+    .toc__label {
+      top: 7rem;
+    }
+    .toc ol {
+      top: 9rem;
+    }
+  }
+  .toc__label {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .toc ol {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+    border-left: 1px solid var(--line);
+  }
+  .toc a {
+    display: block;
+    padding-left: 1rem;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--muted);
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .toc__item--3 a {
+    padding-left: 1.75rem;
+  }
+  .toc a:hover,
+  .toc a.is-on {
+    color: var(--ivory);
+  }
+  .toc a.is-on {
+    border-left-color: var(--brass);
+  }
+
+  /* ---------- Article body (Medium-style reading column) ---------- */
+  .prose {
+    font-family: var(--f-display);
+    font-weight: 350;
+    font-variation-settings: "opsz" 14, "SOFT" 50;
+    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+    line-height: 1.75;
+    color: #e2dccf;
+  }
+  .prose :global(> * + *) {
+    margin-top: 1.6em;
+  }
+  .prose :global(h2),
+  .prose :global(h3) {
+    font-family: var(--f-body);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ivory);
+    scroll-margin-top: 6rem;
+  }
+  .prose :global(h2) {
+    font-size: 1.65em;
+    margin-top: 2.4em;
+  }
+  .prose :global(h3) {
+    font-size: 1.25em;
+    margin-top: 2em;
+  }
+  .prose :global(h2 + *),
+  .prose :global(h3 + *) {
+    margin-top: 0.75em;
+  }
+  .prose :global(a) {
+    color: var(--brass-soft);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .prose :global(strong) {
+    font-weight: 600;
+    color: var(--ivory);
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.4em;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.5em;
+  }
+  .prose :global(li::marker) {
+    color: var(--brass);
+  }
+  .prose :global(blockquote) {
+    padding: 1.1em 1.4em;
+    border-left: 3px solid var(--brass);
+    background: var(--ink-3);
+    border-radius: 0 14px 14px 0;
+    font-style: italic;
+    color: var(--ivory);
+  }
+  .prose :global(code) {
+    font-family: var(--f-mono);
+    font-size: 0.82em;
+  }
+  .prose :global(:not(pre) > code) {
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    background: var(--ink-3);
+    border: 1px solid var(--line);
+  }
+  .prose :global(pre) {
+    padding: 1.25em 1.4em;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow-x: auto;
+    font-size: 0.85em;
+    line-height: 1.65;
+    background-color: var(--ink-2) !important;
+  }
+  .prose :global(img) {
+    border-radius: 14px;
+  }
+  .prose :global(hr) {
+    border: 0;
+    text-align: center;
+  }
+  .prose :global(hr::before) {
+    content: "· · ·";
+    letter-spacing: 1em;
+    color: var(--muted);
+  }
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--f-body);
+    font-size: 0.85em;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 0.7em 0.8em;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .prose :global(th) {
+    color: var(--ivory);
+    font-weight: 600;
+  }
+
+  .art__foot {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    display: grid;
+    gap: 2.5rem;
+  }
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tags li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 99px;
+    background: var(--ink-3);
+    font-size: 0.85rem;
+    color: var(--ivory-dim);
+  }
+  .author {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--ink-2);
+  }
+  .author img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .author__label {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .author__name {
+    font-size: 1.9rem;
+    margin-top: 0.25rem;
+  }
+  .author__bio {
+    margin-top: 0.6rem;
+    color: var(--ivory-dim);
+  }
+  .author__ctas {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .more {
+    margin-top: clamp(4rem, 8vw, 6rem);
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .more ul {
+    list-style: none;
+    width: 100%;
+    border-top: 1px solid var(--line);
+  }
+  .more li {
+    border-bottom: 1px solid var(--line);
+  }
+  .more__row {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.5rem 0;
+  }
+  .more__title {
+    font-size: 1.5rem;
+    line-height: 1.15;
+    transition: color 0.4s var(--ease);
+  }
+  .more__row:hover .more__title {
+    color: var(--brass-soft);
+  }
+  .more__desc {
+    color: var(--ivory-dim);
+  }
+</style>
